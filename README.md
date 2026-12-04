@@ -16,7 +16,7 @@ My class work from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San D
 
 - Class 11: [Structure prediction with AlphaFold2 pt2](Class_11/Class_11)
 
-- Class 12: [12: Transcriptomics and the analysis](Class_12/Class_12)
+- Class 12: [12: Transcriptomics and the analysis](Class_12/Class-12.pdf)
 
 - Class 13: [13: RNA-Seq analysis mini-project](Class_13/Class_13)
 
