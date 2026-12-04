@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.4.555">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Hyun Seo Park">
+
+<title>Class 06: R functions</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="Class 06_files/libs/clipboard/clipboard.min.js"></script>
+<script src="Class 06_files/libs/quarto-html/quarto.js"></script>
+<script src="Class 06_files/libs/quarto-html/popper.min.js"></script>
+<script src="Class 06_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="Class 06_files/libs/quarto-html/anchor.min.js"></script>
+<link href="Class 06_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="Class 06_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="Class 06_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="Class 06_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="Class 06_files/libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+
+
+</head>
+
+<body>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#background" id="toc-background" class="nav-link active" data-scroll-target="#background">Background</a></li>
+  <li><a href="#a-first-function" id="toc-a-first-function" class="nav-link" data-scroll-target="#a-first-function">A first function</a></li>
+  <li><a href="#a-dna-sequence-generator" id="toc-a-dna-sequence-generator" class="nav-link" data-scroll-target="#a-dna-sequence-generator">A DNA sequence generator</a>
+  <ul class="collapse">
+  <li><a href="#optional-format-switch" id="toc-optional-format-switch" class="nav-link" data-scroll-target="#optional-format-switch">Optional format switch</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Class 06: R functions</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Hyun Seo Park </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="background" class="level3">
+<h3 class="anchored" data-anchor-id="background">Background</h3>
+<p>All functions in R have at least 3 thigns: - a <em>name</em>(we pick this and use it to call the fucntion) - input <em>arguments</em>(one or more comma seperated inputs) - the <em>body</em> (the lines of R code that do the work)</p>
+</section>
+<section id="a-first-function" class="level2">
+<h2 class="anchored" data-anchor-id="a-first-function">A first function</h2>
+<p>Let’s write a function to add some numbers</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>add <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">y=</span><span class="dv">0</span>, <span class="at">z=</span><span class="dv">0</span>){</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  x <span class="sc">+</span> y <span class="sc">+</span> z</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>We can test it out</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">add</span>(<span class="dv">49283949384</span>,<span class="dv">9802938248</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 59086887632</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">add</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">3</span>,<span class="dv">092093</span>), <span class="dv">19289</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1]  19290  19292 111382</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">add</span>(<span class="dv">100</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 100</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">add</span>(<span class="dv">1</span>, <span class="dv">100</span>, <span class="dv">10</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 111</code></pre>
+</div>
+</div>
+<p>Function arguments can be <em>required</em> or optional. This just means they have a default fall back value that is used if the user does not supply one (like our ‘y’ input above)</p>
+<p>R has the ability to take any number of inputs that you don;t have to spell out like our <code>x</code>, <code>y</code> and <code>z</code> via <code>...</code></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>adds <span class="ot">&lt;-</span> <span class="cf">function</span>(x, ...) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  x <span class="sc">+</span> <span class="fu">sum</span>(...)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">adds</span>(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">4</span>,<span class="dv">5</span>,<span class="dv">123123</span>,<span class="dv">123123434</span>,<span class="dv">12</span>,<span class="dv">3234</span>,<span class="dv">234</span>,<span class="dv">23</span>,<span class="dv">42</span>,<span class="dv">4</span>,<span class="dv">235</span>,<span class="dv">235</span>,<span class="dv">234</span>,<span class="dv">234</span>,<span class="dv">23</span>,<span class="dv">4</span>,<span class="dv">62345</span>,<span class="dv">2</span>,<span class="dv">45</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 123313480</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>add_silly <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">y=</span><span class="dv">0</span>, <span class="at">z=</span><span class="dv">0</span>){  </span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  ans <span class="ot">&lt;-</span> x <span class="sc">+</span> y <span class="sc">+</span> z</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  x</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(ans)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">add_silly</span>(<span class="dv">1</span>,<span class="dv">100</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 101</code></pre>
+</div>
+</div>
+<p>We can explicitly output or <strong>return</strong> a value from a function with the special function ‘return()’. It is often a good idea to use this even though we might not need it.</p>
+</section>
+<section id="a-dna-sequence-generator" class="level2">
+<h2 class="anchored" data-anchor-id="a-dna-sequence-generator">A DNA sequence generator</h2>
+<p>Write a wee function to generate random nucleotide sequences if a user specified length.</p>
+<p>A useful function to get use started here is the base R <code>sample()</code> function.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="at">x=</span><span class="dv">1</span><span class="sc">:</span><span class="dv">198230912023123</span>, <span class="at">size=</span><span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.915865e+14 1.560525e+14</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"T"</span>,<span class="st">"G"</span>,<span class="st">"C"</span>), <span class="at">size=</span><span class="dv">19920</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>    [1] "T" "C" "G" "T" "G" "G" "C" "A" "T" "C" "G" "T" "C" "T" "A" "C" "T" "A"
+   [19] "A" "A" "T" "T" "A" "T" "A" "C" "A" "C" "G" "C" "A" "A" "G" "T" "G" "G"
+   [37] "G" "C" "G" "G" "A" "C" "T" "A" "T" "A" "A" "C" "A" "G" "T" "G" "T" "T"
+   [55] "C" "A" "A" "G" "C" "T" "A" "A" "G" "G" "A" "A" "T" "G" "C" "G" "A" "T"
+   [73] "G" "G" "C" "T" "T" "G" "T" "T" "C" "A" "A" "C" "C" "C" "G" "C" "C" "C"
+   [91] "A" "T" "A" "A" "A" "C" "G" "C" "G" "C" "C" "G" "A" "A" "A" "A" "T" "C"
+  [109] "T" "A" "G" "T" "T" "T" "A" "A" "T" "C" "G" "G" "G" "C" "C" "C" "C" "C"
+  [127] "A" "A" "T" "A" "T" "C" "T" "T" "C" "T" "A" "A" "A" "G" "C" "C" "A" "C"
+  [145] "A" "T" "G" "C" "G" "G" "A" "T" "C" "C" "C" "A" "A" "A" "A" "A" "G" "C"
+  [163] "A" "G" "T" "T" "G" "A" "T" "T" "A" "C" "G" "A" "T" "C" "A" "C" "G" "G"
+  [181] "C" "C" "T" "A" "T" "T" "T" "G" "T" "G" "C" "G" "G" "T" "G" "G" "C" "A"
+  [199] "T" "C" "A" "C" "T" "A" "G" "T" "T" "C" "C" "A" "T" "T" "A" "C" "C" "G"
+  [217] "G" "C" "T" "C" "A" "G" "G" "A" "T" "G" "T" "C" "T" "T" "C" "C" "G" "C"
+  [235] "T" "G" "C" "A" "G" "G" "G" "T" "T" "G" "C" "C" "T" "C" "A" "C" "C" "C"
+  [253] "A" "A" "A" "A" "C" "A" "A" "G" "C" "T" "G" "C" "A" "T" "A" "A" "C" "T"
+  [271] "C" "C" "T" "C" "A" "T" "T" "G" "A" "G" "A" "G" "A" "G" "G" "A" "C" "A"
+  [289] "G" "G" "C" "C" "A" "C" "A" "A" "T" "T" "C" "G" "A" "G" "G" "C" "G" "A"
+  [307] "A" "G" "C" "T" "A" "T" "C" "C" "G" "G" "A" "A" "G" "G" "G" "G" "T" "G"
+  [325] "G" "G" "T" "G" "A" "A" "T" "A" "T" "C" "G" "C" "T" "A" "T" "C" "C" "A"
+  [343] "A" "T" "C" "G" "T" "A" "A" "A" "C" "C" "A" "A" "G" "C" "A" "G" "A" "C"
+  [361] "A" "G" "T" "T" "T" "C" "G" "T" "A" "A" "A" "G" "C" "T" "G" "A" "C" "T"
+  [379] "T" "A" "T" "T" "A" "T" "T" "T" "A" "C" "C" "G" "T" "A" "C" "C" "G" "A"
+  [397] "T" "C" "T" "C" "A" "G" "G" "G" "G" "C" "A" "C" "C" "A" "A" "A" "G" "C"
+  [415] "C" "C" "C" "C" "T" "T" "A" "A" "T" "T" "C" "T" "A" "A" "C" "T" "G" "A"
+  [433] "C" "A" "A" "A" "A" "G" "C" "C" "C" "G" "C" "A" "C" "T" "T" "A" "T" "C"
+  [451] "T" "A" "G" "C" "T" "T" "T" "T" "A" "A" "C" "A" "T" "T" "A" "A" "G" "G"
+  [469] "C" "A" "A" "G" "T" "A" "A" "G" "C" "A" "C" "A" "C" "C" "G" "C" "G" "G"
+  [487] "G" "A" "G" "T" "A" "T" "A" "G" "G" "C" "T" "G" "G" "A" "C" "T" "T" "T"
+  [505] "G" "C" "A" "G" "G" "T" "A" "A" "T" "A" "C" "A" "T" "A" "T" "C" "A" "T"
+  [523] "C" "G" "T" "A" "C" "T" "G" "A" "A" "A" "T" "T" "C" "A" "A" "A" "G" "G"
+  [541] "A" "C" "T" "A" "T" "G" "A" "T" "C" "A" "T" "A" "T" "G" "C" "T" "T" "A"
+  [559] "T" "C" "C" "G" "A" "A" "T" "C" "A" "T" "C" "C" "T" "C" "G" "T" "A" "T"
+  [577] "T" "C" "C" "T" "A" "C" "G" "T" "G" "T" "T" "T" "C" "T" "A" "C" "T" "A"
+  [595] "G" "T" "C" "T" "C" "C" "G" "T" "C" "C" "A" "G" "A" "T" "T" "T" "C" "A"
+  [613] "C" "G" "G" "C" "G" "C" "T" "A" "T" "A" "C" "A" "A" "T" "C" "A" "G" "G"
+  [631] "C" "C" "A" "A" "T" "T" "A" "A" "G" "C" "A" "T" "A" "T" "A" "T" "T" "C"
+  [649] "A" "G" "A" "A" "A" "G" "A" "C" "A" "C" "T" "T" "G" "A" "C" "T" "C" "C"
+  [667] "G" "A" "A" "C" "C" "C" "C" "A" "A" "T" "T" "T" "T" "T" "C" "A" "G" "C"
+  [685] "C" "T" "T" "A" "T" "T" "A" "A" "A" "G" "A" "A" "G" "A" "A" "G" "C" "G"
+  [703] "A" "T" "A" "A" "A" "C" "A" "C" "T" "C" "T" "G" "G" "T" "T" "G" "A" "C"
+  [721] "T" "G" "T" "G" "G" "C" "G" "T" "G" "A" "C" "A" "A" "T" "T" "G" "A" "T"
+  [739] "A" "G" "A" "G" "C" "C" "C" "A" "C" "C" "G" "A" "C" "A" "C" "G" "T" "A"
+  [757] "T" "A" "C" "G" "T" "G" "A" "C" "G" "A" "C" "G" "T" "G" "T" "G" "T" "A"
+  [775] "T" "C" "G" "T" "G" "G" "G" "T" "C" "C" "A" "G" "G" "C" "C" "A" "A" "A"
+  [793] "G" "A" "T" "T" "G" "T" "T" "A" "T" "A" "C" "G" "A" "C" "C" "G" "C" "G"
+  [811] "A" "G" "C" "C" "T" "T" "T" "T" "G" "G" "T" "C" "G" "T" "T" "C" "T" "T"
+  [829] "C" "C" "T" "A" "T" "G" "T" "G" "G" "A" "C" "G" "G" "C" "A" "T" "G" "T"
+  [847] "T" "C" "T" "T" "G" "C" "A" "T" "A" "T" "T" "T" "G" "A" "C" "T" "A" "T"
+  [865] "A" "A" "A" "G" "T" "C" "G" "G" "G" "G" "C" "A" "C" "G" "A" "T" "C" "C"
+  [883] "G" "C" "A" "T" "C" "T" "T" "C" "C" "T" "T" "A" "T" "A" "G" "G" "T" "A"
+  [901] "T" "A" "G" "T" "C" "T" "C" "A" "C" "C" "T" "G" "C" "G" "G" "C" "T" "C"
+  [919] "G" "C" "G" "G" "G" "A" "C" "C" "G" "C" "G" "C" "G" "G" "G" "A" "G" "C"
+  [937] "T" "C" "G" "G" "C" "T" "G" "G" "T" "G" "G" "C" "A" "C" "A" "A" "A" "A"
+  [955] "C" "A" "A" "A" "G" "G" "G" "G" "G" "C" "G" "T" "G" "T" "C" "A" "T" "T"
+  [973] "T" "C" "A" "A" "C" "T" "C" "G" "G" "A" "T" "G" "A" "C" "T" "A" "C" "T"
+  [991] "T" "A" "G" "C" "T" "C" "C" "A" "A" "T" "T" "T" "A" "A" "G" "C" "G" "T"
+ [1009] "C" "G" "A" "T" "G" "C" "A" "T" "T" "T" "G" "C" "G" "T" "A" "C" "C" "T"
+ [1027] "T" "T" "A" "T" "T" "G" "A" "G" "C" "G" "T" "A" "T" "T" "C" "T" "T" "G"
+ [1045] "T" "T" "T" "A" "T" "T" "G" "T" "G" "G" "C" "A" "C" "A" "A" "G" "A" "C"
+ [1063] "T" "A" "G" "C" "A" "G" "C" "G" "G" "C" "T" "A" "C" "C" "A" "A" "G" "C"
+ [1081] "G" "C" "C" "A" "A" "G" "T" "C" "G" "T" "T" "A" "A" "T" "T" "T" "T" "T"
+ [1099] "T" "A" "A" "G" "G" "T" "G" "A" "G" "T" "G" "T" "C" "T" "T" "G" "A" "T"
+ [1117] "T" "C" "C" "G" "G" "G" "G" "T" "T" "G" "A" "C" "A" "T" "G" "T" "C" "C"
+ [1135] "G" "A" "C" "C" "C" "A" "G" "T" "C" "G" "T" "A" "T" "C" "A" "A" "A" "T"
+ [1153] "T" "C" "C" "A" "G" "T" "G" "T" "A" "C" "A" "C" "C" "G" "C" "A" "C" "G"
+ [1171] "T" "G" "C" "G" "C" "T" "T" "C" "A" "T" "A" "T" "A" "G" "T" "C" "A" "A"
+ [1189] "T" "C" "C" "C" "G" "G" "G" "A" "G" "A" "A" "G" "T" "T" "G" "C" "A" "C"
+ [1207] "C" "G" "G" "A" "C" "T" "A" "T" "T" "C" "T" "C" "G" "A" "A" "C" "A" "C"
+ [1225] "A" "T" "A" "G" "G" "T" "T" "T" "G" "T" "G" "T" "A" "A" "T" "C" "G" "G"
+ [1243] "A" "G" "A" "T" "T" "T" "C" "A" "T" "G" "G" "T" "G" "G" "C" "T" "G" "T"
+ [1261] "G" "G" "G" "A" "A" "G" "T" "A" "C" "G" "G" "A" "A" "C" "C" "C" "C" "A"
+ [1279] "A" "G" "C" "T" "G" "T" "T" "T" "T" "A" "T" "C" "C" "A" "C" "C" "G" "T"
+ [1297] "T" "A" "G" "C" "A" "G" "T" "C" "G" "G" "T" "C" "C" "C" "G" "T" "C" "T"
+ [1315] "A" "C" "C" "A" "C" "C" "C" "G" "G" "A" "A" "C" "T" "G" "T" "A" "C" "G"
+ [1333] "T" "C" "T" "G" "G" "T" "T" "A" "G" "A" "A" "A" "T" "G" "T" "T" "A" "T"
+ [1351] "T" "T" "A" "T" "A" "A" "A" "C" "T" "A" "G" "C" "T" "G" "T" "A" "C" "A"
+ [1369] "G" "C" "C" "T" "G" "A" "C" "G" "T" "C" "C" "A" "G" "C" "A" "T" "G" "A"
+ [1387] "A" "A" "C" "G" "A" "G" "A" "G" "C" "C" "C" "C" "C" "T" "G" "G" "T" "T"
+ [1405] "A" "T" "C" "G" "A" "T" "T" "G" "T" "T" "A" "C" "A" "T" "G" "C" "T" "G"
+ [1423] "C" "T" "A" "A" "A" "C" "T" "C" "C" "T" "C" "G" "A" "A" "T" "A" "G" "T"
+ [1441] "G" "G" "A" "A" "T" "C" "G" "C" "G" "T" "G" "C" "T" "G" "T" "G" "C" "T"
+ [1459] "G" "A" "G" "A" "T" "A" "G" "A" "C" "T" "T" "C" "G" "T" "C" "T" "C" "C"
+ [1477] "A" "C" "A" "C" "T" "T" "A" "G" "G" "T" "C" "C" "A" "G" "G" "T" "C" "C"
+ [1495] "T" "T" "A" "G" "T" "A" "T" "C" "T" "G" "T" "G" "A" "C" "A" "T" "C" "A"
+ [1513] "A" "T" "G" "T" "G" "T" "C" "G" "A" "A" "C" "G" "A" "G" "A" "G" "A" "G"
+ [1531] "T" "C" "G" "A" "G" "C" "T" "G" "C" "C" "G" "G" "C" "T" "G" "A" "G" "C"
+ [1549] "G" "C" "A" "C" "G" "G" "C" "T" "G" "C" "G" "G" "T" "T" "C" "G" "C" "C"
+ [1567] "A" "A" "C" "A" "T" "T" "C" "G" "C" "T" "A" "T" "G" "A" "A" "A" "C" "T"
+ [1585] "C" "A" "T" "G" "C" "C" "T" "C" "T" "C" "A" "A" "T" "C" "A" "G" "T" "G"
+ [1603] "G" "A" "C" "A" "A" "T" "G" "G" "T" "T" "A" "G" "T" "C" "T" "A" "A" "G"
+ [1621] "T" "T" "G" "T" "A" "A" "G" "T" "T" "T" "T" "T" "C" "T" "C" "C" "T" "T"
+ [1639] "A" "G" "A" "A" "T" "A" "T" "T" "A" "C" "A" "C" "T" "A" "G" "C" "G" "T"
+ [1657] "A" "G" "T" "G" "A" "C" "G" "G" "G" "C" "G" "G" "G" "T" "A" "C" "A" "C"
+ [1675] "T" "T" "T" "G" "G" "C" "G" "C" "A" "T" "A" "T" "A" "G" "A" "G" "A" "A"
+ [1693] "T" "T" "C" "G" "A" "C" "A" "A" "G" "G" "T" "G" "C" "A" "A" "T" "A" "G"
+ [1711] "C" "A" "G" "T" "A" "C" "G" "A" "A" "C" "G" "A" "G" "T" "C" "T" "C" "C"
+ [1729] "C" "T" "G" "C" "A" "A" "T" "T" "G" "C" "G" "G" "G" "G" "C" "A" "A" "C"
+ [1747] "T" "G" "G" "G" "T" "A" "T" "C" "T" "G" "C" "C" "A" "C" "T" "C" "C" "T"
+ [1765] "A" "G" "C" "A" "C" "T" "C" "T" "C" "A" "T" "T" "T" "T" "T" "T" "G" "T"
+ [1783] "A" "C" "T" "G" "A" "A" "C" "A" "C" "A" "A" "A" "T" "T" "A" "G" "C" "A"
+ [1801] "T" "A" "A" "C" "G" "A" "A" "T" "G" "T" "C" "T" "T" "A" "C" "T" "G" "C"
+ [1819] "G" "T" "T" "C" "A" "C" "A" "C" "G" "G" "G" "A" "T" "A" "C" "T" "C" "C"
+ [1837] "C" "C" "G" "T" "G" "A" "C" "C" "C" "T" "A" "C" "G" "G" "G" "T" "T" "G"
+ [1855] "A" "T" "T" "C" "T" "C" "T" "C" "A" "G" "G" "G" "C" "G" "C" "G" "A" "T"
+ [1873] "A" "A" "A" "G" "A" "T" "G" "A" "T" "G" "C" "C" "T" "T" "C" "A" "C" "C"
+ [1891] "C" "C" "T" "A" "C" "A" "C" "G" "T" "T" "G" "C" "A" "G" "G" "T" "T" "G"
+ [1909] "A" "A" "C" "C" "T" "A" "A" "T" "G" "C" "T" "A" "A" "C" "C" "A" "T" "G"
+ [1927] "G" "A" "A" "T" "C" "A" "C" "T" "G" "C" "A" "A" "A" "A" "T" "G" "G" "G"
+ [1945] "G" "A" "T" "A" "C" "C" "C" "G" "T" "C" "G" "T" "C" "C" "G" "T" "G" "A"
+ [1963] "G" "A" "G" "C" "C" "T" "C" "C" "C" "T" "A" "C" "G" "G" "A" "C" "C" "A"
+ [1981] "T" "C" "A" "A" "A" "T" "C" "A" "G" "T" "C" "A" "G" "T" "C" "T" "G" "G"
+ [1999] "T" "T" "T" "T" "A" "G" "G" "A" "G" "G" "G" "C" "T" "T" "A" "A" "G" "G"
+ [2017] "C" "G" "A" "G" "T" "T" "A" "G" "A" "G" "A" "G" "A" "T" "A" "A" "C" "G"
+ [2035] "T" "C" "C" "G" "T" "A" "T" "T" "A" "C" "A" "G" "C" "A" "T" "G" "A" "T"
+ [2053] "G" "C" "G" "C" "A" "C" "A" "G" "T" "T" "G" "A" "C" "A" "G" "G" "G" "T"
+ [2071] "A" "C" "G" "G" "G" "G" "A" "T" "T" "C" "C" "T" "A" "A" "A" "C" "G" "G"
+ [2089] "C" "A" "A" "G" "C" "A" "G" "G" "C" "C" "C" "T" "T" "C" "G" "G" "A" "T"
+ [2107] "C" "C" "G" "A" "A" "G" "A" "C" "G" "C" "C" "A" "T" "C" "G" "A" "C" "T"
+ [2125] "G" "C" "A" "C" "G" "C" "C" "T" "C" "C" "C" "T" "A" "A" "G" "T" "A" "A"
+ [2143] "A" "T" "T" "T" "G" "T" "G" "C" "C" "A" "G" "T" "A" "G" "T" "C" "G" "C"
+ [2161] "G" "C" "T" "T" "G" "C" "T" "T" "T" "C" "A" "T" "T" "T" "G" "G" "G" "T"
+ [2179] "T" "A" "C" "G" "G" "T" "A" "A" "C" "T" "G" "G" "A" "A" "G" "A" "C" "C"
+ [2197] "A" "A" "G" "T" "C" "T" "G" "C" "A" "A" "T" "T" "C" "A" "C" "C" "C" "A"
+ [2215] "T" "G" "C" "T" "G" "G" "G" "A" "A" "A" "T" "C" "G" "T" "A" "A" "G" "C"
+ [2233] "T" "G" "C" "C" "C" "A" "C" "G" "T" "C" "T" "G" "A" "A" "T" "A" "C" "A"
+ [2251] "T" "G" "T" "G" "G" "T" "G" "T" "G" "A" "G" "A" "C" "A" "C" "A" "A" "A"
+ [2269] "G" "A" "A" "G" "G" "C" "A" "A" "T" "G" "T" "T" "T" "C" "G" "G" "A" "G"
+ [2287] "G" "A" "G" "G" "A" "A" "T" "T" "T" "A" "T" "G" "A" "G" "A" "T" "C" "C"
+ [2305] "G" "A" "C" "C" "C" "G" "G" "A" "C" "T" "C" "T" "G" "G" "T" "T" "C" "A"
+ [2323] "T" "T" "T" "G" "A" "T" "C" "A" "C" "G" "T" "C" "T" "T" "A" "C" "A" "T"
+ [2341] "T" "G" "C" "T" "T" "C" "A" "T" "G" "T" "A" "T" "A" "A" "T" "T" "A" "C"
+ [2359] "G" "A" "T" "A" "T" "C" "A" "T" "A" "T" "A" "A" "G" "G" "G" "A" "G" "T"
+ [2377] "A" "T" "T" "T" "A" "C" "A" "C" "C" "A" "A" "G" "G" "T" "T" "G" "C" "G"
+ [2395] "A" "G" "A" "G" "A" "A" "A" "T" "G" "T" "T" "C" "T" "A" "G" "G" "T" "A"
+ [2413] "G" "T" "A" "T" "T" "C" "C" "A" "A" "G" "A" "A" "C" "T" "A" "A" "A" "G"
+ [2431] "C" "A" "T" "A" "C" "G" "C" "C" "G" "A" "A" "G" "C" "C" "C" "G" "G" "G"
+ [2449] "C" "G" "C" "G" "C" "T" "G" "A" "A" "G" "A" "G" "A" "T" "T" "C" "C" "G"
+ [2467] "C" "T" "G" "A" "A" "T" "G" "A" "C" "G" "A" "T" "C" "C" "C" "G" "T" "C"
+ [2485] "T" "G" "A" "A" "C" "A" "T" "A" "T" "C" "T" "T" "A" "T" "T" "G" "T" "G"
+ [2503] "G" "C" "G" "C" "G" "A" "C" "T" "C" "T" "A" "G" "A" "G" "G" "G" "C" "C"
+ [2521] "T" "T" "G" "T" "C" "A" "G" "C" "A" "G" "G" "G" "C" "G" "G" "C" "A" "C"
+ [2539] "A" "A" "C" "C" "T" "G" "G" "G" "T" "A" "G" "T" "T" "G" "T" "T" "C" "C"
+ [2557] "C" "C" "A" "T" "C" "G" "G" "A" "G" "T" "C" "C" "G" "T" "T" "A" "A" "G"
+ [2575] "T" "T" "T" "G" "T" "T" "T" "C" "G" "C" "C" "G" "T" "G" "T" "C" "A" "C"
+ [2593] "T" "G" "C" "T" "T" "T" "T" "G" "G" "G" "G" "G" "G" "C" "C" "C" "G" "C"
+ [2611] "A" "T" "T" "A" "G" "A" "G" "A" "G" "C" "G" "G" "G" "G" "T" "A" "A" "A"
+ [2629] "T" "A" "C" "T" "T" "G" "T" "C" "A" "A" "C" "C" "C" "G" "G" "C" "A" "G"
+ [2647] "C" "T" "A" "C" "G" "C" "A" "G" "T" "T" "T" "T" "T" "A" "A" "C" "A" "T"
+ [2665] "A" "T" "T" "G" "C" "C" "G" "C" "C" "G" "T" "C" "G" "C" "C" "C" "A" "G"
+ [2683] "A" "G" "A" "A" "G" "A" "A" "A" "G" "C" "C" "G" "C" "C" "A" "C" "T" "A"
+ [2701] "C" "C" "C" "G" "A" "A" "C" "C" "T" "T" "C" "A" "T" "G" "G" "T" "T" "A"
+ [2719] "G" "C" "T" "G" "G" "C" "T" "A" "A" "C" "T" "C" "G" "A" "T" "C" "G" "C"
+ [2737] "G" "C" "C" "A" "A" "G" "G" "A" "T" "T" "C" "G" "C" "A" "C" "G" "C" "T"
+ [2755] "C" "G" "G" "A" "C" "A" "A" "A" "T" "C" "A" "C" "G" "C" "C" "T" "A" "T"
+ [2773] "T" "A" "A" "C" "G" "A" "C" "A" "C" "T" "T" "A" "C" "G" "A" "C" "G" "G"
+ [2791] "A" "A" "A" "C" "T" "A" "C" "G" "A" "A" "C" "A" "C" "A" "T" "A" "T" "T"
+ [2809] "C" "G" "C" "G" "T" "C" "T" "G" "G" "C" "C" "G" "T" "T" "G" "A" "C" "G"
+ [2827] "T" "T" "A" "G" "G" "T" "A" "C" "G" "G" "G" "T" "T" "A" "T" "A" "A" "G"
+ [2845] "G" "G" "T" "G" "T" "G" "A" "G" "G" "C" "C" "T" "G" "T" "T" "G" "C" "A"
+ [2863] "A" "T" "A" "T" "A" "A" "C" "T" "A" "C" "G" "A" "A" "G" "G" "T" "C" "A"
+ [2881] "G" "A" "G" "C" "T" "G" "G" "G" "T" "G" "A" "C" "G" "C" "T" "C" "G" "G"
+ [2899] "A" "A" "T" "C" "C" "C" "G" "G" "A" "T" "T" "C" "T" "G" "T" "A" "T" "T"
+ [2917] "T" "G" "C" "T" "A" "C" "C" "C" "G" "C" "T" "A" "T" "G" "T" "T" "T" "G"
+ [2935] "C" "A" "A" "T" "G" "T" "A" "A" "T" "C" "T" "A" "G" "A" "C" "T" "T" "A"
+ [2953] "G" "A" "A" "A" "C" "G" "A" "G" "A" "C" "C" "G" "G" "G" "C" "T" "C" "A"
+ [2971] "T" "T" "T" "A" "A" "A" "A" "C" "T" "T" "G" "T" "A" "G" "T" "T" "G" "T"
+ [2989] "C" "A" "T" "C" "G" "C" "A" "A" "G" "G" "G" "G" "T" "G" "T" "A" "C" "A"
+ [3007] "A" "C" "A" "A" "C" "G" "T" "T" "G" "A" "C" "A" "G" "A" "G" "G" "A" "G"
+ [3025] "A" "C" "T" "C" "C" "A" "T" "A" "G" "T" "A" "G" "G" "G" "A" "A" "G" "C"
+ [3043] "A" "A" "A" "T" "T" "A" "T" "A" "C" "G" "G" "A" "T" "G" "T" "G" "C" "G"
+ [3061] "G" "A" "C" "A" "G" "G" "G" "G" "G" "T" "T" "G" "T" "C" "G" "T" "C" "C"
+ [3079] "C" "T" "G" "G" "A" "G" "T" "T" "T" "G" "T" "A" "C" "C" "A" "C" "G" "G"
+ [3097] "G" "G" "C" "A" "A" "A" "C" "G" "T" "C" "C" "C" "T" "A" "A" "C" "C" "C"
+ [3115] "G" "C" "T" "T" "A" "G" "C" "T" "C" "T" "T" "A" "T" "T" "C" "T" "A" "G"
+ [3133] "C" "G" "C" "C" "G" "A" "C" "A" "G" "C" "T" "A" "T" "C" "C" "A" "C" "G"
+ [3151] "G" "C" "G" "G" "G" "C" "G" "T" "C" "C" "T" "A" "C" "A" "G" "T" "C" "G"
+ [3169] "C" "C" "A" "G" "G" "C" "T" "C" "T" "C" "C" "G" "A" "T" "G" "C" "G" "T"
+ [3187] "G" "G" "A" "A" "C" "A" "C" "C" "T" "G" "G" "T" "C" "C" "C" "G" "G" "G"
+ [3205] "G" "G" "T" "C" "C" "C" "A" "C" "A" "T" "A" "C" "C" "T" "A" "T" "A" "C"
+ [3223] "T" "A" "G" "G" "A" "T" "G" "C" "C" "G" "C" "A" "C" "C" "G" "T" "G" "C"
+ [3241] "G" "C" "T" "C" "G" "T" "T" "A" "C" "A" "A" "C" "A" "A" "A" "G" "A" "T"
+ [3259] "C" "T" "G" "G" "T" "T" "C" "G" "T" "C" "C" "G" "T" "G" "T" "G" "C" "C"
+ [3277] "C" "T" "A" "G" "A" "T" "A" "G" "G" "T" "G" "C" "C" "C" "C" "A" "G" "T"
+ [3295] "C" "T" "C" "A" "T" "G" "A" "A" "G" "G" "A" "A" "A" "T" "G" "G" "A" "T"
+ [3313] "A" "A" "C" "T" "C" "T" "G" "T" "A" "T" "C" "G" "A" "C" "C" "C" "G" "C"
+ [3331] "T" "T" "G" "A" "A" "T" "A" "G" "G" "T" "A" "A" "C" "A" "G" "C" "A" "G"
+ [3349] "G" "C" "T" "C" "T" "C" "T" "C" "A" "C" "A" "C" "C" "A" "C" "T" "T" "C"
+ [3367] "A" "A" "G" "A" "T" "C" "A" "G" "G" "C" "G" "A" "G" "A" "T" "T" "T" "A"
+ [3385] "T" "A" "A" "G" "C" "C" "G" "A" "C" "T" "G" "A" "A" "G" "C" "A" "A" "A"
+ [3403] "A" "C" "T" "C" "A" "G" "G" "G" "G" "C" "A" "G" "A" "A" "G" "T" "G" "T"
+ [3421] "C" "C" "C" "C" "A" "G" "T" "A" "C" "C" "C" "G" "T" "C" "T" "G" "T" "T"
+ [3439] "C" "T" "C" "T" "G" "G" "G" "T" "T" "C" "T" "C" "G" "T" "C" "C" "G" "C"
+ [3457] "C" "T" "A" "A" "T" "A" "C" "A" "T" "A" "A" "A" "A" "G" "A" "G" "A" "A"
+ [3475] "T" "G" "T" "C" "T" "G" "C" "G" "T" "A" "G" "G" "A" "A" "T" "T" "T" "C"
+ [3493] "T" "T" "G" "C" "G" "A" "A" "G" "C" "C" "G" "T" "C" "C" "G" "C" "C" "T"
+ [3511] "T" "A" "T" "G" "C" "G" "T" "A" "G" "C" "T" "C" "C" "A" "C" "T" "C" "A"
+ [3529] "T" "T" "G" "A" "T" "A" "G" "G" "C" "C" "G" "T" "A" "G" "T" "A" "C" "C"
+ [3547] "G" "C" "G" "G" "T" "A" "G" "C" "G" "C" "T" "C" "A" "A" "G" "T" "T" "C"
+ [3565] "T" "T" "A" "G" "C" "T" "G" "G" "C" "G" "G" "C" "C" "C" "G" "C" "T" "A"
+ [3583] "T" "A" "C" "T" "G" "A" "T" "A" "G" "T" "T" "G" "C" "C" "C" "G" "C" "T"
+ [3601] "C" "G" "G" "T" "A" "T" "G" "T" "C" "C" "A" "C" "A" "C" "G" "T" "G" "C"
+ [3619] "G" "T" "A" "C" "A" "G" "A" "G" "T" "T" "G" "C" "T" "A" "T" "A" "C" "A"
+ [3637] "C" "T" "C" "T" "T" "G" "T" "C" "G" "G" "C" "T" "C" "T" "G" "G" "C" "T"
+ [3655] "T" "G" "T" "G" "A" "G" "G" "G" "C" "T" "T" "C" "G" "G" "A" "G" "T" "A"
+ [3673] "A" "T" "C" "C" "A" "G" "G" "C" "T" "C" "C" "T" "G" "C" "C" "G" "C" "C"
+ [3691] "T" "G" "T" "T" "C" "A" "G" "G" "T" "A" "A" "G" "C" "A" "T" "G" "C" "A"
+ [3709] "A" "A" "C" "T" "G" "G" "C" "G" "A" "A" "C" "T" "G" "T" "C" "T" "T" "C"
+ [3727] "A" "A" "C" "A" "G" "C" "T" "C" "G" "T" "T" "C" "A" "G" "T" "A" "A" "G"
+ [3745] "T" "A" "T" "T" "G" "T" "A" "A" "T" "T" "G" "C" "G" "A" "A" "C" "G" "T"
+ [3763] "T" "T" "C" "C" "G" "G" "A" "C" "T" "A" "G" "A" "A" "T" "A" "T" "G" "G"
+ [3781] "G" "G" "G" "C" "T" "G" "T" "A" "G" "T" "A" "C" "T" "T" "G" "G" "A" "C"
+ [3799] "T" "G" "A" "T" "A" "T" "T" "G" "A" "A" "G" "A" "T" "T" "A" "C" "C" "G"
+ [3817] "T" "G" "A" "T" "C" "T" "C" "A" "G" "C" "T" "G" "C" "T" "A" "A" "G" "A"
+ [3835] "C" "T" "G" "T" "A" "T" "G" "T" "C" "C" "T" "G" "T" "C" "T" "A" "A" "G"
+ [3853] "T" "C" "G" "G" "C" "C" "C" "T" "G" "A" "T" "A" "G" "A" "T" "C" "C" "A"
+ [3871] "G" "G" "T" "C" "C" "G" "A" "T" "C" "G" "G" "C" "C" "G" "C" "C" "C" "C"
+ [3889] "A" "T" "C" "T" "A" "A" "C" "G" "T" "G" "A" "T" "C" "G" "G" "A" "G" "A"
+ [3907] "T" "G" "C" "G" "A" "T" "G" "G" "G" "T" "G" "A" "C" "C" "T" "G" "C" "A"
+ [3925] "C" "T" "T" "C" "C" "C" "G" "T" "C" "C" "A" "A" "C" "C" "G" "A" "C" "C"
+ [3943] "A" "T" "C" "A" "C" "C" "G" "C" "C" "T" "C" "A" "C" "A" "C" "C" "C" "T"
+ [3961] "C" "C" "A" "C" "A" "G" "C" "C" "T" "G" "C" "C" "T" "T" "G" "A" "T" "G"
+ [3979] "G" "G" "C" "C" "G" "G" "T" "A" "C" "T" "T" "C" "T" "A" "C" "T" "A" "G"
+ [3997] "T" "G" "T" "T" "A" "T" "G" "A" "G" "G" "G" "A" "A" "C" "A" "A" "C" "T"
+ [4015] "T" "C" "G" "G" "C" "T" "G" "G" "C" "C" "A" "T" "G" "T" "A" "T" "T" "A"
+ [4033] "T" "A" "A" "A" "T" "A" "G" "A" "A" "A" "A" "A" "G" "A" "A" "C" "G" "G"
+ [4051] "C" "A" "G" "T" "C" "C" "G" "C" "C" "C" "T" "A" "G" "A" "A" "G" "G" "C"
+ [4069] "T" "G" "A" "G" "G" "T" "C" "A" "T" "C" "T" "C" "G" "G" "A" "A" "C" "C"
+ [4087] "T" "C" "A" "C" "A" "A" "C" "A" "A" "T" "C" "T" "G" "T" "A" "T" "G" "T"
+ [4105] "G" "T" "C" "G" "A" "T" "C" "C" "T" "T" "A" "C" "T" "T" "C" "C" "A" "C"
+ [4123] "C" "G" "C" "G" "G" "A" "G" "G" "G" "G" "C" "A" "T" "C" "T" "A" "G" "T"
+ [4141] "A" "G" "A" "G" "G" "T" "C" "C" "A" "T" "G" "G" "G" "C" "A" "C" "A" "C"
+ [4159] "C" "C" "G" "A" "C" "G" "C" "T" "G" "G" "C" "C" "G" "C" "G" "C" "T" "G"
+ [4177] "C" "C" "A" "C" "C" "T" "T" "T" "C" "C" "A" "G" "T" "T" "T" "C" "T" "C"
+ [4195] "C" "T" "G" "T" "T" "G" "C" "A" "C" "A" "T" "T" "C" "G" "T" "G" "A" "C"
+ [4213] "A" "G" "T" "A" "T" "G" "A" "G" "A" "C" "G" "C" "A" "C" "T" "A" "C" "T"
+ [4231] "G" "T" "G" "A" "G" "G" "A" "G" "C" "C" "A" "C" "G" "T" "A" "G" "G" "G"
+ [4249] "C" "T" "C" "C" "G" "G" "A" "A" "A" "A" "A" "G" "T" "T" "C" "G" "G" "A"
+ [4267] "T" "C" "A" "C" "G" "C" "A" "T" "T" "C" "A" "A" "G" "T" "A" "C" "A" "C"
+ [4285] "G" "A" "A" "A" "G" "G" "A" "A" "C" "C" "T" "A" "C" "A" "A" "T" "G" "G"
+ [4303] "A" "A" "T" "A" "A" "C" "A" "C" "A" "G" "G" "T" "G" "T" "A" "T" "A" "G"
+ [4321] "T" "T" "T" "G" "G" "G" "C" "C" "C" "C" "A" "G" "T" "T" "A" "G" "C" "C"
+ [4339] "A" "A" "T" "A" "G" "A" "G" "G" "G" "C" "C" "A" "G" "G" "A" "A" "G" "T"
+ [4357] "A" "G" "A" "C" "C" "T" "C" "G" "T" "T" "T" "G" "G" "G" "A" "C" "A" "A"
+ [4375] "G" "C" "C" "A" "T" "C" "C" "T" "A" "C" "T" "A" "T" "C" "G" "G" "T" "T"
+ [4393] "T" "T" "G" "G" "T" "A" "G" "C" "G" "A" "T" "T" "A" "T" "G" "C" "C" "A"
+ [4411] "C" "T" "G" "C" "T" "G" "A" "T" "A" "G" "T" "G" "G" "G" "C" "A" "A" "A"
+ [4429] "T" "T" "G" "A" "G" "G" "G" "G" "G" "T" "A" "G" "C" "T" "G" "G" "C" "G"
+ [4447] "T" "A" "A" "A" "A" "G" "A" "T" "A" "A" "A" "T" "A" "C" "A" "A" "A" "C"
+ [4465] "T" "T" "C" "T" "T" "C" "C" "C" "C" "T" "C" "A" "G" "T" "G" "C" "A" "T"
+ [4483] "A" "G" "T" "C" "C" "G" "T" "G" "C" "C" "C" "T" "C" "G" "C" "A" "A" "C"
+ [4501] "C" "G" "G" "A" "T" "A" "G" "G" "T" "C" "A" "G" "A" "C" "C" "A" "A" "T"
+ [4519] "A" "T" "T" "T" "G" "T" "T" "A" "A" "T" "C" "G" "A" "A" "A" "C" "C" "A"
+ [4537] "T" "C" "G" "C" "A" "C" "T" "T" "G" "A" "A" "G" "T" "T" "T" "G" "G" "C"
+ [4555] "T" "A" "A" "A" "T" "A" "G" "G" "T" "G" "C" "T" "A" "A" "A" "A" "C" "G"
+ [4573] "T" "A" "C" "A" "A" "C" "C" "A" "A" "C" "C" "C" "A" "T" "G" "C" "G" "C"
+ [4591] "C" "G" "G" "C" "C" "G" "T" "C" "T" "A" "G" "G" "A" "A" "G" "T" "A" "G"
+ [4609] "A" "T" "G" "G" "A" "C" "T" "T" "G" "A" "A" "C" "A" "T" "G" "C" "G" "A"
+ [4627] "A" "G" "C" "G" "C" "C" "T" "G" "A" "T" "C" "A" "A" "G" "A" "G" "A" "A"
+ [4645] "T" "G" "A" "C" "C" "T" "G" "G" "T" "C" "C" "T" "A" "T" "C" "C" "G" "G"
+ [4663] "G" "G" "A" "C" "C" "G" "C" "A" "T" "A" "T" "A" "A" "C" "A" "T" "G" "A"
+ [4681] "A" "A" "G" "G" "C" "C" "G" "C" "A" "A" "A" "C" "A" "A" "A" "C" "A" "T"
+ [4699] "G" "G" "G" "C" "G" "T" "C" "T" "C" "T" "G" "G" "A" "T" "G" "A" "G" "T"
+ [4717] "C" "A" "T" "T" "G" "C" "A" "C" "A" "A" "A" "G" "G" "G" "T" "C" "A" "G"
+ [4735] "A" "T" "C" "G" "G" "G" "T" "A" "A" "C" "C" "A" "A" "C" "T" "A" "C" "C"
+ [4753] "C" "A" "A" "C" "T" "T" "A" "G" "C" "T" "A" "G" "A" "T" "T" "G" "T" "G"
+ [4771] "C" "A" "C" "A" "C" "T" "G" "A" "T" "A" "A" "C" "A" "C" "A" "G" "A" "T"
+ [4789] "G" "T" "T" "G" "C" "T" "C" "G" "G" "G" "T" "G" "C" "T" "G" "A" "C" "G"
+ [4807] "T" "T" "A" "A" "C" "A" "C" "T" "C" "A" "T" "A" "C" "A" "T" "G" "A" "C"
+ [4825] "T" "T" "C" "T" "C" "C" "T" "T" "C" "C" "T" "A" "C" "C" "A" "C" "T" "T"
+ [4843] "A" "G" "G" "C" "G" "G" "T" "T" "T" "A" "C" "A" "A" "A" "C" "T" "G" "A"
+ [4861] "G" "C" "T" "T" "C" "T" "T" "A" "C" "G" "T" "T" "G" "T" "C" "T" "T" "C"
+ [4879] "A" "G" "C" "C" "C" "T" "C" "T" "G" "T" "T" "T" "A" "G" "C" "T" "G" "A"
+ [4897] "A" "C" "T" "C" "C" "A" "C" "G" "T" "G" "C" "A" "C" "C" "A" "T" "G" "G"
+ [4915] "T" "T" "C" "C" "T" "C" "C" "A" "G" "G" "T" "A" "T" "T" "A" "C" "A" "T"
+ [4933] "A" "A" "G" "A" "T" "G" "C" "T" "C" "A" "C" "T" "A" "G" "A" "C" "C" "T"
+ [4951] "T" "C" "A" "G" "T" "C" "C" "A" "A" "G" "G" "T" "A" "A" "A" "C" "G" "C"
+ [4969] "T" "C" "G" "A" "C" "G" "T" "G" "A" "C" "T" "G" "G" "C" "G" "G" "T" "A"
+ [4987] "A" "A" "A" "C" "A" "A" "A" "A" "A" "A" "A" "A" "A" "T" "A" "T" "G" "G"
+ [5005] "C" "C" "A" "C" "T" "G" "C" "C" "A" "C" "G" "G" "C" "A" "A" "C" "T" "G"
+ [5023] "A" "G" "C" "A" "G" "A" "C" "G" "G" "G" "G" "G" "C" "G" "G" "T" "C" "A"
+ [5041] "G" "A" "T" "C" "T" "A" "A" "T" "G" "G" "T" "C" "C" "T" "C" "A" "T" "T"
+ [5059] "T" "T" "A" "A" "T" "C" "T" "T" "T" "T" "C" "A" "C" "T" "G" "T" "G" "C"
+ [5077] "C" "C" "T" "C" "T" "C" "A" "C" "T" "C" "C" "C" "T" "C" "A" "A" "T" "T"
+ [5095] "G" "G" "A" "T" "G" "G" "T" "T" "T" "T" "G" "C" "C" "T" "A" "C" "A" "C"
+ [5113] "A" "A" "T" "A" "C" "T" "T" "C" "C" "A" "T" "C" "A" "C" "A" "A" "G" "C"
+ [5131] "G" "A" "T" "T" "G" "C" "A" "G" "A" "A" "A" "A" "T" "T" "C" "G" "T" "G"
+ [5149] "G" "A" "C" "C" "T" "C" "C" "G" "G" "G" "T" "T" "C" "C" "A" "G" "A" "A"
+ [5167] "A" "T" "T" "G" "T" "T" "A" "G" "G" "A" "G" "G" "T" "G" "C" "G" "T" "C"
+ [5185] "A" "G" "A" "T" "G" "G" "A" "A" "T" "T" "T" "G" "A" "G" "T" "G" "T" "T"
+ [5203] "C" "G" "T" "T" "T" "C" "G" "A" "A" "G" "G" "T" "G" "C" "G" "T" "G" "A"
+ [5221] "A" "C" "G" "A" "G" "C" "T" "C" "G" "T" "C" "C" "A" "T" "A" "G" "C" "T"
+ [5239] "A" "T" "G" "T" "T" "A" "G" "T" "G" "T" "A" "T" "C" "G" "C" "G" "G" "A"
+ [5257] "T" "G" "T" "C" "C" "A" "C" "C" "C" "C" "T" "T" "T" "G" "C" "T" "G" "T"
+ [5275] "T" "C" "T" "C" "C" "T" "C" "C" "A" "T" "T" "T" "A" "G" "C" "T" "C" "C"
+ [5293] "T" "C" "A" "A" "T" "A" "C" "C" "T" "G" "T" "T" "A" "A" "G" "A" "T" "C"
+ [5311] "A" "G" "A" "G" "T" "C" "A" "T" "C" "A" "A" "G" "C" "T" "A" "C" "T" "T"
+ [5329] "T" "A" "T" "T" "C" "C" "A" "G" "G" "G" "C" "C" "G" "G" "G" "C" "A" "T"
+ [5347] "T" "C" "T" "G" "G" "A" "C" "T" "G" "C" "A" "G" "A" "T" "C" "T" "T" "C"
+ [5365] "G" "C" "A" "T" "A" "C" "G" "C" "C" "C" "T" "A" "A" "G" "C" "C" "T" "G"
+ [5383] "C" "G" "C" "G" "T" "C" "G" "A" "A" "T" "T" "C" "T" "G" "T" "C" "T" "A"
+ [5401] "C" "T" "G" "G" "T" "A" "G" "G" "A" "C" "C" "G" "T" "C" "G" "C" "A" "G"
+ [5419] "C" "A" "G" "A" "C" "G" "G" "G" "A" "T" "T" "A" "T" "T" "G" "G" "T" "G"
+ [5437] "C" "A" "A" "C" "A" "C" "A" "T" "T" "T" "T" "G" "T" "A" "G" "A" "C" "T"
+ [5455] "C" "A" "A" "G" "C" "G" "G" "C" "A" "T" "A" "C" "A" "C" "A" "A" "G" "A"
+ [5473] "T" "C" "A" "A" "G" "C" "A" "T" "C" "A" "G" "C" "A" "T" "C" "A" "C" "G"
+ [5491] "C" "T" "C" "A" "G" "A" "T" "C" "T" "T" "C" "C" "T" "G" "C" "A" "G" "T"
+ [5509] "C" "A" "A" "T" "G" "A" "C" "A" "A" "A" "A" "C" "A" "T" "C" "T" "A" "T"
+ [5527] "T" "C" "T" "T" "G" "G" "G" "C" "T" "A" "T" "G" "T" "A" "C" "T" "G" "T"
+ [5545] "G" "T" "T" "A" "T" "G" "C" "G" "T" "G" "A" "C" "A" "T" "G" "T" "G" "G"
+ [5563] "G" "A" "G" "C" "C" "T" "C" "C" "A" "G" "G" "A" "T" "G" "A" "A" "A" "G"
+ [5581] "C" "T" "G" "G" "C" "C" "T" "C" "T" "G" "T" "A" "A" "A" "T" "T" "T" "G"
+ [5599] "C" "A" "A" "T" "G" "A" "A" "A" "T" "T" "T" "C" "C" "T" "G" "A" "A" "A"
+ [5617] "T" "T" "G" "G" "C" "C" "T" "C" "C" "G" "A" "A" "A" "T" "A" "T" "T" "G"
+ [5635] "T" "C" "A" "A" "A" "G" "A" "A" "C" "T" "C" "A" "C" "A" "G" "A" "T" "G"
+ [5653] "T" "C" "C" "C" "T" "C" "G" "C" "C" "G" "C" "T" "T" "A" "T" "A" "T" "G"
+ [5671] "C" "C" "T" "A" "A" "C" "C" "G" "A" "C" "T" "T" "C" "A" "C" "A" "C" "A"
+ [5689] "T" "T" "G" "C" "G" "C" "C" "A" "A" "A" "C" "C" "G" "T" "C" "G" "G" "A"
+ [5707] "T" "A" "G" "C" "T" "G" "C" "G" "G" "T" "G" "T" "T" "A" "C" "G" "C" "C"
+ [5725] "G" "A" "C" "T" "G" "C" "C" "A" "C" "T" "T" "C" "C" "T" "T" "C" "C" "A"
+ [5743] "T" "C" "G" "A" "A" "A" "G" "T" "C" "C" "T" "A" "T" "G" "C" "T" "C" "T"
+ [5761] "G" "G" "A" "T" "G" "G" "G" "G" "G" "G" "C" "C" "A" "G" "T" "A" "A" "G"
+ [5779] "G" "C" "G" "C" "A" "C" "G" "A" "T" "C" "T" "G" "G" "G" "G" "C" "G" "C"
+ [5797] "C" "C" "C" "C" "A" "G" "C" "T" "T" "C" "C" "C" "A" "A" "G" "G" "C" "G"
+ [5815] "C" "T" "G" "G" "A" "G" "G" "G" "A" "C" "G" "G" "G" "T" "C" "T" "G" "A"
+ [5833] "G" "A" "G" "A" "G" "G" "A" "A" "A" "A" "C" "C" "A" "C" "A" "A" "C" "G"
+ [5851] "C" "T" "A" "G" "T" "G" "A" "A" "G" "G" "T" "G" "T" "C" "G" "G" "A" "T"
+ [5869] "C" "T" "G" "T" "A" "G" "G" "C" "A" "A" "T" "G" "A" "T" "T" "G" "A" "A"
+ [5887] "G" "T" "A" "T" "C" "C" "G" "A" "C" "A" "T" "C" "T" "G" "A" "T" "G" "A"
+ [5905] "C" "A" "T" "A" "A" "C" "C" "T" "C" "T" "A" "G" "C" "G" "G" "G" "C" "G"
+ [5923] "C" "A" "T" "G" "A" "C" "C" "A" "T" "C" "T" "T" "G" "A" "T" "T" "T" "C"
+ [5941] "T" "G" "G" "C" "T" "G" "T" "G" "T" "A" "C" "G" "G" "G" "G" "G" "C" "C"
+ [5959] "A" "C" "T" "A" "T" "G" "C" "A" "C" "A" "T" "C" "C" "G" "T" "C" "T" "A"
+ [5977] "G" "C" "C" "G" "G" "C" "C" "A" "G" "A" "A" "T" "C" "T" "C" "C" "T" "G"
+ [5995] "T" "C" "C" "G" "T" "C" "C" "C" "C" "T" "C" "G" "C" "T" "G" "T" "T" "A"
+ [6013] "A" "A" "C" "G" "G" "T" "C" "T" "A" "T" "G" "T" "A" "T" "C" "C" "G" "A"
+ [6031] "A" "C" "G" "G" "G" "T" "C" "A" "G" "C" "A" "A" "T" "C" "T" "A" "T" "A"
+ [6049] "A" "T" "C" "T" "G" "G" "C" "T" "G" "T" "C" "A" "T" "T" "T" "G" "A" "G"
+ [6067] "G" "G" "T" "A" "A" "T" "A" "G" "A" "A" "C" "C" "A" "A" "C" "A" "G" "A"
+ [6085] "C" "T" "C" "T" "T" "A" "A" "C" "G" "G" "G" "C" "A" "G" "T" "A" "C" "C"
+ [6103] "G" "A" "A" "C" "T" "C" "A" "T" "G" "G" "T" "T" "T" "A" "A" "C" "C" "G"
+ [6121] "G" "A" "C" "G" "C" "C" "A" "A" "G" "G" "C" "T" "A" "G" "T" "T" "G" "G"
+ [6139] "G" "G" "G" "A" "C" "G" "G" "T" "G" "T" "A" "C" "C" "T" "A" "G" "T" "C"
+ [6157] "C" "G" "G" "G" "T" "C" "T" "A" "C" "G" "A" "C" "G" "G" "C" "T" "C" "G"
+ [6175] "C" "A" "G" "G" "C" "T" "G" "T" "G" "T" "A" "G" "G" "A" "G" "C" "C" "T"
+ [6193] "C" "G" "C" "A" "T" "A" "G" "C" "C" "G" "T" "T" "T" "C" "G" "C" "T" "T"
+ [6211] "T" "C" "C" "A" "G" "C" "C" "C" "T" "A" "G" "T" "T" "T" "G" "G" "T" "A"
+ [6229] "G" "T" "G" "T" "T" "C" "G" "A" "G" "A" "C" "C" "G" "C" "T" "G" "T" "C"
+ [6247] "A" "T" "A" "G" "G" "G" "T" "G" "T" "C" "A" "C" "T" "C" "C" "A" "A" "G"
+ [6265] "A" "C" "T" "G" "C" "G" "C" "C" "A" "C" "A" "G" "A" "A" "C" "G" "C" "A"
+ [6283] "G" "T" "T" "G" "A" "A" "T" "A" "C" "G" "G" "C" "T" "A" "C" "G" "C" "C"
+ [6301] "G" "G" "A" "T" "G" "A" "C" "C" "A" "T" "T" "T" "A" "A" "T" "A" "T" "G"
+ [6319] "A" "C" "G" "T" "C" "A" "T" "C" "A" "G" "G" "A" "G" "T" "A" "C" "T" "T"
+ [6337] "G" "C" "G" "A" "T" "A" "T" "C" "A" "T" "C" "T" "T" "C" "G" "G" "A" "G"
+ [6355] "C" "C" "C" "A" "A" "T" "G" "T" "G" "G" "T" "G" "G" "C" "T" "T" "T" "T"
+ [6373] "A" "T" "T" "G" "C" "T" "C" "T" "T" "G" "C" "G" "C" "T" "G" "C" "G" "A"
+ [6391] "G" "T" "G" "T" "A" "C" "G" "C" "T" "G" "T" "T" "T" "A" "C" "G" "C" "A"
+ [6409] "C" "G" "T" "C" "C" "G" "G" "C" "A" "A" "C" "A" "T" "C" "G" "C" "A" "C"
+ [6427] "G" "G" "T" "C" "C" "T" "T" "G" "A" "A" "C" "T" "A" "C" "C" "A" "A" "G"
+ [6445] "A" "A" "G" "C" "T" "A" "A" "G" "G" "C" "A" "T" "C" "A" "G" "G" "T" "T"
+ [6463] "G" "T" "A" "G" "A" "T" "A" "A" "A" "A" "C" "A" "C" "A" "A" "T" "G" "A"
+ [6481] "G" "A" "C" "T" "T" "A" "A" "A" "A" "C" "A" "C" "T" "C" "G" "T" "A" "T"
+ [6499] "C" "C" "C" "G" "G" "A" "T" "A" "C" "T" "G" "G" "G" "C" "G" "T" "T" "A"
+ [6517] "C" "G" "A" "G" "C" "G" "G" "T" "C" "T" "T" "G" "G" "T" "T" "T" "G" "T"
+ [6535] "G" "T" "C" "C" "A" "T" "A" "G" "A" "T" "A" "G" "C" "G" "C" "T" "G" "T"
+ [6553] "T" "C" "C" "G" "T" "C" "T" "A" "G" "A" "G" "G" "T" "C" "C" "G" "G" "A"
+ [6571] "A" "A" "T" "A" "C" "T" "T" "A" "T" "A" "G" "A" "A" "A" "C" "A" "G" "A"
+ [6589] "A" "G" "C" "T" "T" "A" "T" "G" "G" "T" "A" "A" "C" "T" "C" "T" "C" "C"
+ [6607] "G" "C" "G" "C" "C" "T" "A" "G" "G" "C" "C" "G" "A" "C" "G" "A" "C" "A"
+ [6625] "G" "T" "G" "A" "C" "G" "A" "G" "G" "C" "C" "G" "G" "A" "T" "C" "G" "C"
+ [6643] "A" "T" "T" "C" "T" "C" "G" "T" "T" "A" "C" "C" "A" "T" "A" "T" "C" "A"
+ [6661] "C" "C" "C" "G" "G" "T" "G" "T" "A" "C" "T" "C" "T" "C" "C" "C" "C" "A"
+ [6679] "T" "T" "T" "G" "C" "C" "C" "C" "T" "C" "G" "T" "C" "G" "G" "A" "C" "T"
+ [6697] "A" "C" "G" "C" "G" "T" "A" "T" "G" "C" "A" "T" "C" "T" "G" "T" "A" "A"
+ [6715] "G" "G" "G" "G" "G" "T" "T" "C" "T" "G" "A" "A" "A" "T" "A" "A" "C" "A"
+ [6733] "A" "A" "T" "G" "T" "G" "C" "C" "A" "G" "A" "T" "C" "A" "A" "A" "T" "A"
+ [6751] "T" "A" "A" "G" "C" "A" "G" "T" "T" "C" "G" "A" "A" "C" "C" "A" "C" "T"
+ [6769] "G" "G" "C" "T" "T" "G" "A" "A" "A" "C" "A" "T" "C" "G" "A" "C" "A" "T"
+ [6787] "A" "A" "A" "G" "C" "C" "C" "C" "G" "C" "T" "G" "C" "T" "C" "A" "G" "G"
+ [6805] "T" "A" "C" "T" "T" "G" "C" "C" "T" "C" "G" "A" "G" "A" "G" "G" "C" "T"
+ [6823] "G" "A" "G" "C" "T" "A" "A" "A" "C" "A" "A" "G" "T" "G" "A" "A" "A" "G"
+ [6841] "G" "C" "G" "G" "G" "C" "T" "T" "C" "T" "A" "C" "C" "A" "C" "T" "T" "T"
+ [6859] "G" "G" "A" "C" "A" "T" "A" "A" "A" "G" "T" "T" "G" "G" "C" "T" "T" "G"
+ [6877] "A" "A" "C" "C" "G" "A" "A" "T" "C" "G" "G" "T" "A" "C" "C" "A" "C" "A"
+ [6895] "G" "T" "A" "C" "C" "T" "A" "A" "T" "G" "A" "A" "C" "G" "T" "T" "A" "C"
+ [6913] "T" "A" "T" "A" "T" "C" "A" "C" "G" "G" "G" "T" "C" "T" "G" "G" "C" "T"
+ [6931] "A" "G" "C" "G" "A" "A" "A" "T" "C" "A" "C" "A" "T" "C" "G" "C" "T" "G"
+ [6949] "T" "G" "A" "G" "G" "C" "A" "C" "G" "C" "C" "G" "C" "A" "G" "G" "A" "T"
+ [6967] "G" "A" "G" "G" "C" "G" "T" "G" "G" "T" "A" "C" "A" "A" "A" "T" "T" "T"
+ [6985] "G" "C" "C" "C" "T" "A" "C" "C" "T" "C" "G" "A" "G" "T" "C" "G" "C" "C"
+ [7003] "G" "C" "G" "T" "G" "C" "T" "C" "A" "T" "C" "A" "C" "A" "T" "A" "G" "C"
+ [7021] "C" "C" "A" "A" "T" "C" "A" "C" "C" "T" "A" "C" "G" "T" "G" "T" "C" "A"
+ [7039] "G" "T" "C" "G" "C" "A" "A" "G" "A" "C" "T" "A" "A" "T" "T" "C" "G" "T"
+ [7057] "G" "G" "A" "G" "A" "G" "C" "A" "G" "C" "T" "A" "C" "A" "A" "A" "A" "G"
+ [7075] "G" "T" "C" "C" "T" "A" "A" "T" "C" "G" "G" "A" "G" "T" "G" "C" "C" "G"
+ [7093] "A" "C" "G" "A" "A" "C" "C" "T" "A" "G" "C" "C" "T" "C" "G" "C" "T" "C"
+ [7111] "T" "C" "C" "T" "C" "T" "G" "A" "A" "C" "G" "G" "G" "C" "T" "T" "A" "G"
+ [7129] "C" "G" "A" "T" "T" "G" "T" "T" "A" "G" "A" "C" "G" "C" "T" "T" "T" "T"
+ [7147] "C" "A" "T" "A" "C" "A" "C" "A" "C" "T" "T" "C" "T" "A" "T" "G" "G" "C"
+ [7165] "G" "C" "G" "G" "G" "G" "G" "T" "C" "T" "A" "T" "T" "A" "G" "C" "T" "G"
+ [7183] "G" "T" "T" "C" "T" "T" "G" "A" "G" "G" "C" "C" "G" "A" "T" "G" "T" "G"
+ [7201] "G" "C" "T" "C" "A" "G" "A" "A" "C" "C" "G" "G" "G" "C" "A" "T" "A" "C"
+ [7219] "A" "C" "C" "C" "C" "A" "C" "G" "C" "A" "G" "T" "G" "T" "T" "T" "A" "C"
+ [7237] "A" "T" "T" "T" "G" "C" "T" "G" "G" "A" "G" "T" "C" "G" "A" "A" "T" "G"
+ [7255] "T" "C" "T" "G" "A" "G" "A" "G" "A" "A" "T" "A" "T" "T" "A" "A" "A" "G"
+ [7273] "T" "T" "C" "G" "G" "C" "G" "G" "G" "A" "G" "A" "C" "T" "C" "C" "C" "T"
+ [7291] "C" "G" "G" "G" "A" "C" "A" "T" "A" "A" "C" "T" "A" "C" "T" "C" "G" "C"
+ [7309] "T" "T" "G" "T" "T" "A" "C" "T" "G" "A" "A" "A" "A" "T" "A" "A" "C" "A"
+ [7327] "C" "A" "A" "A" "C" "A" "T" "A" "T" "G" "G" "A" "A" "G" "C" "C" "G" "T"
+ [7345] "G" "T" "C" "A" "T" "G" "G" "G" "A" "T" "T" "C" "G" "A" "C" "T" "A" "C"
+ [7363] "A" "C" "C" "C" "A" "A" "T" "T" "G" "T" "C" "T" "T" "G" "A" "G" "T" "C"
+ [7381] "T" "C" "G" "G" "C" "T" "A" "G" "T" "C" "C" "C" "T" "A" "C" "T" "A" "T"
+ [7399] "G" "C" "T" "T" "T" "G" "A" "G" "A" "T" "T" "T" "A" "C" "A" "T" "T" "G"
+ [7417] "A" "C" "A" "G" "C" "G" "A" "G" "G" "G" "T" "A" "G" "C" "T" "G" "A" "T"
+ [7435] "T" "T" "G" "T" "C" "C" "G" "A" "G" "A" "C" "C" "A" "C" "T" "A" "A" "G"
+ [7453] "C" "T" "A" "A" "A" "A" "A" "C" "T" "G" "C" "A" "G" "C" "A" "T" "T" "A"
+ [7471] "G" "G" "A" "G" "G" "C" "C" "G" "A" "T" "C" "T" "A" "G" "A" "C" "C" "T"
+ [7489] "T" "G" "A" "A" "A" "C" "A" "A" "T" "G" "C" "A" "G" "C" "G" "G" "A" "C"
+ [7507] "A" "C" "C" "T" "C" "A" "A" "A" "T" "C" "T" "A" "C" "T" "C" "A" "A" "A"
+ [7525] "A" "G" "T" "A" "G" "G" "G" "T" "G" "G" "G" "T" "A" "C" "C" "G" "T" "G"
+ [7543] "A" "A" "T" "C" "G" "T" "A" "A" "G" "A" "G" "A" "A" "T" "A" "G" "C" "T"
+ [7561] "T" "A" "A" "T" "A" "G" "T" "T" "G" "G" "C" "T" "T" "C" "T" "C" "T" "C"
+ [7579] "T" "C" "A" "G" "A" "A" "G" "A" "A" "G" "T" "C" "G" "T" "G" "C" "C" "T"
+ [7597] "A" "G" "G" "C" "A" "T" "A" "G" "G" "C" "C" "C" "T" "G" "C" "C" "G" "C"
+ [7615] "G" "T" "T" "C" "C" "T" "A" "A" "C" "G" "G" "G" "A" "A" "A" "T" "A" "T"
+ [7633] "T" "T" "C" "C" "C" "T" "C" "T" "C" "C" "T" "G" "C" "G" "G" "G" "T" "A"
+ [7651] "C" "T" "T" "C" "A" "G" "C" "G" "G" "G" "T" "T" "A" "C" "C" "T" "T" "A"
+ [7669] "C" "G" "C" "C" "G" "A" "C" "G" "A" "T" "C" "G" "G" "C" "A" "A" "A" "T"
+ [7687] "T" "A" "T" "C" "T" "G" "A" "C" "T" "T" "G" "C" "C" "A" "T" "G" "C" "C"
+ [7705] "G" "G" "T" "A" "C" "A" "A" "A" "G" "C" "G" "T" "A" "G" "A" "G" "A" "G"
+ [7723] "G" "G" "T" "G" "T" "G" "T" "T" "T" "C" "T" "T" "T" "G" "C" "C" "C" "A"
+ [7741] "T" "G" "A" "A" "G" "C" "G" "C" "C" "T" "A" "G" "G" "G" "G" "A" "G" "A"
+ [7759] "A" "A" "G" "C" "T" "C" "G" "C" "G" "A" "C" "G" "A" "G" "T" "A" "C" "C"
+ [7777] "C" "G" "T" "C" "T" "G" "G" "G" "T" "T" "G" "A" "C" "T" "A" "T" "A" "A"
+ [7795] "A" "C" "C" "A" "C" "T" "T" "G" "G" "T" "T" "G" "G" "A" "C" "G" "G" "G"
+ [7813] "G" "G" "C" "C" "T" "A" "A" "A" "G" "A" "A" "T" "G" "G" "A" "A" "C" "T"
+ [7831] "C" "T" "T" "C" "G" "A" "T" "A" "G" "A" "A" "T" "G" "A" "G" "G" "G" "G"
+ [7849] "C" "A" "A" "T" "C" "A" "A" "A" "C" "A" "A" "C" "T" "G" "C" "T" "C" "T"
+ [7867] "C" "C" "T" "A" "T" "G" "T" "A" "T" "A" "G" "T" "A" "T" "T" "A" "C" "C"
+ [7885] "G" "A" "G" "T" "A" "T" "T" "C" "A" "T" "T" "G" "T" "T" "A" "T" "A" "C"
+ [7903] "G" "G" "C" "A" "C" "C" "C" "A" "C" "G" "G" "A" "T" "A" "C" "T" "G" "G"
+ [7921] "T" "T" "T" "A" "T" "A" "C" "A" "C" "T" "C" "C" "C" "G" "C" "T" "C" "T"
+ [7939] "T" "T" "C" "C" "C" "C" "C" "C" "G" "T" "C" "T" "A" "A" "T" "G" "C" "A"
+ [7957] "G" "T" "T" "C" "T" "A" "C" "C" "T" "C" "C" "C" "C" "A" "G" "C" "T" "C"
+ [7975] "G" "C" "T" "C" "G" "G" "A" "G" "T" "A" "T" "T" "G" "A" "G" "T" "A" "C"
+ [7993] "A" "C" "A" "C" "G" "C" "T" "C" "A" "G" "T" "C" "G" "A" "T" "G" "G" "G"
+ [8011] "C" "T" "G" "G" "T" "C" "T" "A" "A" "C" "C" "C" "G" "G" "T" "G" "A" "A"
+ [8029] "G" "G" "C" "T" "A" "T" "G" "A" "C" "A" "C" "G" "T" "A" "T" "T" "A" "G"
+ [8047] "C" "C" "C" "G" "T" "A" "G" "C" "C" "T" "G" "A" "C" "G" "C" "C" "T" "G"
+ [8065] "A" "T" "G" "G" "T" "G" "C" "A" "T" "C" "T" "G" "G" "T" "A" "T" "G" "C"
+ [8083] "T" "G" "T" "T" "G" "C" "C" "T" "G" "C" "A" "G" "G" "G" "A" "G" "G" "T"
+ [8101] "T" "C" "C" "C" "G" "T" "C" "C" "G" "G" "C" "A" "C" "T" "G" "G" "T" "T"
+ [8119] "T" "G" "A" "G" "A" "A" "A" "G" "G" "G" "C" "C" "G" "A" "C" "C" "T" "G"
+ [8137] "T" "A" "C" "C" "T" "T" "G" "T" "G" "G" "A" "A" "A" "A" "T" "T" "G" "C"
+ [8155] "C" "G" "G" "A" "C" "G" "G" "A" "C" "C" "T" "G" "A" "A" "T" "T" "A" "A"
+ [8173] "A" "G" "G" "A" "T" "T" "T" "T" "A" "C" "C" "A" "T" "A" "T" "A" "G" "G"
+ [8191] "G" "A" "A" "A" "A" "G" "G" "C" "T" "A" "A" "C" "C" "C" "G" "A" "C" "A"
+ [8209] "C" "G" "T" "A" "A" "C" "G" "G" "A" "A" "G" "T" "A" "T" "C" "A" "T" "A"
+ [8227] "G" "G" "C" "T" "C" "G" "C" "T" "G" "A" "G" "T" "C" "G" "T" "C" "G" "T"
+ [8245] "A" "C" "C" "A" "T" "A" "C" "C" "T" "T" "T" "T" "G" "A" "G" "C" "A" "T"
+ [8263] "T" "A" "T" "A" "A" "A" "T" "T" "T" "A" "C" "A" "C" "T" "A" "G" "T" "T"
+ [8281] "T" "T" "A" "C" "C" "C" "C" "T" "A" "G" "G" "C" "T" "G" "A" "T" "G" "G"
+ [8299] "C" "G" "T" "T" "T" "G" "A" "T" "C" "T" "C" "T" "C" "A" "G" "C" "G" "G"
+ [8317] "C" "A" "G" "C" "G" "G" "T" "T" "G" "C" "A" "C" "G" "A" "G" "T" "T" "A"
+ [8335] "C" "A" "C" "C" "T" "C" "A" "T" "G" "T" "T" "C" "C" "T" "T" "C" "A" "A"
+ [8353] "T" "T" "T" "G" "C" "T" "G" "G" "T" "G" "C" "A" "C" "C" "G" "C" "C" "G"
+ [8371] "A" "T" "T" "A" "A" "C" "C" "T" "T" "A" "T" "G" "G" "T" "T" "A" "A" "A"
+ [8389] "C" "A" "C" "C" "T" "A" "A" "C" "T" "G" "C" "A" "T" "A" "C" "G" "A" "C"
+ [8407] "T" "C" "C" "G" "C" "G" "A" "T" "T" "G" "A" "T" "G" "T" "C" "A" "T" "C"
+ [8425] "A" "A" "A" "T" "A" "G" "T" "A" "G" "G" "A" "C" "G" "A" "T" "C" "G" "C"
+ [8443] "T" "T" "G" "T" "G" "G" "G" "A" "G" "C" "A" "G" "T" "A" "G" "T" "G" "A"
+ [8461] "A" "T" "A" "T" "T" "G" "G" "G" "A" "A" "G" "G" "T" "T" "A" "A" "G" "A"
+ [8479] "C" "G" "A" "A" "T" "A" "A" "A" "A" "T" "T" "C" "A" "A" "T" "A" "T" "G"
+ [8497] "A" "T" "G" "G" "C" "G" "T" "A" "G" "C" "G" "T" "A" "G" "C" "T" "T" "T"
+ [8515] "C" "T" "C" "C" "C" "A" "C" "T" "C" "A" "T" "T" "G" "C" "G" "G" "T" "C"
+ [8533] "C" "G" "G" "C" "C" "T" "A" "C" "C" "T" "T" "T" "A" "A" "A" "T" "T" "C"
+ [8551] "C" "C" "G" "C" "A" "C" "T" "T" "G" "C" "C" "T" "T" "A" "A" "C" "T" "A"
+ [8569] "C" "C" "C" "C" "T" "A" "T" "G" "C" "T" "T" "A" "A" "T" "C" "A" "T" "G"
+ [8587] "G" "A" "A" "C" "C" "G" "A" "T" "T" "T" "G" "G" "G" "A" "T" "C" "C" "A"
+ [8605] "G" "G" "A" "G" "A" "G" "T" "G" "T" "A" "C" "A" "A" "A" "T" "A" "C" "G"
+ [8623] "T" "G" "G" "T" "G" "T" "G" "A" "C" "T" "G" "T" "T" "A" "A" "A" "A" "A"
+ [8641] "T" "A" "T" "T" "G" "G" "C" "G" "G" "A" "C" "G" "C" "C" "G" "A" "C" "C"
+ [8659] "G" "G" "G" "C" "T" "T" "G" "G" "A" "A" "C" "A" "G" "C" "C" "C" "C" "T"
+ [8677] "T" "T" "A" "C" "T" "G" "C" "C" "G" "T" "A" "C" "C" "C" "G" "G" "C" "A"
+ [8695] "A" "G" "T" "T" "C" "T" "G" "T" "A" "C" "C" "G" "C" "C" "C" "C" "T" "A"
+ [8713] "T" "C" "T" "G" "G" "C" "C" "G" "C" "G" "G" "C" "G" "G" "T" "G" "G" "G"
+ [8731] "G" "A" "G" "A" "C" "A" "C" "A" "C" "T" "T" "A" "A" "G" "C" "C" "T" "G"
+ [8749] "G" "A" "A" "A" "T" "C" "C" "C" "A" "T" "T" "T" "A" "G" "G" "A" "A" "G"
+ [8767] "T" "G" "C" "G" "C" "C" "G" "A" "C" "A" "T" "C" "C" "A" "C" "G" "G" "A"
+ [8785] "T" "A" "C" "A" "G" "C" "C" "A" "A" "G" "C" "T" "T" "C" "A" "G" "G" "G"
+ [8803] "A" "G" "C" "C" "A" "C" "T" "A" "T" "T" "A" "G" "A" "A" "G" "C" "C" "C"
+ [8821] "T" "G" "C" "A" "G" "C" "A" "T" "A" "A" "C" "G" "T" "G" "G" "C" "T" "T"
+ [8839] "G" "T" "T" "A" "G" "G" "A" "C" "G" "T" "T" "C" "A" "A" "A" "T" "T" "G"
+ [8857] "G" "T" "C" "G" "T" "A" "T" "G" "T" "A" "A" "A" "T" "A" "T" "A" "C" "A"
+ [8875] "T" "A" "G" "G" "G" "G" "A" "G" "T" "C" "G" "T" "G" "A" "A" "T" "C" "C"
+ [8893] "T" "C" "T" "T" "T" "T" "A" "A" "G" "A" "T" "G" "A" "G" "G" "G" "C" "T"
+ [8911] "T" "T" "C" "C" "C" "T" "G" "C" "C" "A" "G" "G" "G" "A" "T" "A" "A" "C"
+ [8929] "G" "T" "G" "A" "A" "G" "C" "A" "A" "T" "T" "T" "T" "G" "A" "T" "T" "A"
+ [8947] "C" "A" "T" "A" "C" "C" "T" "C" "G" "T" "G" "A" "C" "T" "G" "C" "G" "G"
+ [8965] "T" "G" "A" "A" "G" "A" "A" "C" "A" "T" "G" "G" "C" "C" "C" "A" "C" "A"
+ [8983] "G" "G" "G" "A" "C" "G" "T" "C" "T" "G" "G" "C" "T" "A" "T" "G" "G" "G"
+ [9001] "C" "T" "C" "G" "T" "C" "A" "A" "A" "A" "A" "C" "A" "A" "T" "C" "T" "A"
+ [9019] "A" "A" "T" "C" "G" "A" "T" "T" "A" "G" "C" "C" "T" "T" "T" "G" "A" "C"
+ [9037] "G" "A" "A" "C" "G" "A" "C" "C" "T" "G" "C" "C" "G" "A" "G" "G" "C" "G"
+ [9055] "C" "A" "A" "A" "G" "T" "A" "G" "C" "A" "G" "C" "G" "G" "T" "G" "G" "A"
+ [9073] "T" "C" "A" "G" "T" "G" "T" "G" "T" "C" "C" "T" "A" "T" "T" "A" "G" "C"
+ [9091] "C" "C" "C" "G" "A" "A" "A" "T" "C" "A" "A" "A" "G" "A" "G" "C" "G" "A"
+ [9109] "G" "C" "G" "T" "C" "T" "T" "A" "C" "A" "C" "A" "C" "G" "C" "G" "A" "G"
+ [9127] "C" "A" "T" "T" "T" "A" "C" "G" "A" "G" "T" "C" "A" "C" "G" "A" "T" "G"
+ [9145] "G" "T" "G" "C" "C" "T" "T" "T" "G" "A" "G" "A" "A" "A" "C" "A" "T" "A"
+ [9163] "A" "T" "G" "T" "G" "T" "G" "C" "G" "A" "C" "C" "A" "C" "G" "C" "A" "G"
+ [9181] "C" "T" "C" "C" "C" "C" "T" "G" "A" "G" "G" "C" "T" "T" "A" "T" "A" "G"
+ [9199] "A" "G" "A" "T" "G" "A" "T" "C" "A" "T" "T" "G" "T" "T" "C" "A" "T" "A"
+ [9217] "A" "C" "T" "A" "T" "C" "G" "T" "G" "T" "C" "G" "C" "T" "C" "C" "C" "T"
+ [9235] "G" "T" "G" "G" "C" "G" "A" "C" "C" "A" "C" "C" "A" "T" "A" "C" "T" "G"
+ [9253] "T" "C" "A" "A" "C" "C" "T" "G" "C" "C" "T" "A" "A" "C" "T" "G" "A" "T"
+ [9271] "G" "A" "G" "G" "T" "C" "G" "G" "G" "G" "A" "G" "A" "G" "C" "T" "G" "C"
+ [9289] "A" "G" "T" "T" "C" "G" "A" "C" "C" "A" "A" "A" "G" "T" "C" "G" "T" "C"
+ [9307] "G" "T" "A" "A" "G" "G" "C" "A" "G" "A" "T" "A" "T" "A" "A" "G" "C" "A"
+ [9325] "C" "T" "G" "T" "G" "G" "C" "T" "C" "C" "C" "C" "C" "G" "G" "C" "G" "A"
+ [9343] "C" "T" "G" "G" "C" "C" "A" "A" "G" "G" "C" "C" "A" "T" "C" "A" "G" "G"
+ [9361] "G" "A" "C" "C" "A" "A" "G" "G" "G" "A" "A" "C" "A" "C" "A" "T" "G" "T"
+ [9379] "T" "A" "C" "A" "A" "G" "T" "T" "G" "C" "A" "C" "C" "G" "G" "G" "T" "G"
+ [9397] "A" "A" "C" "T" "G" "G" "C" "C" "C" "G" "G" "G" "A" "T" "A" "G" "A" "T"
+ [9415] "G" "C" "G" "C" "C" "A" "T" "A" "G" "A" "A" "A" "C" "G" "G" "G" "C" "T"
+ [9433] "T" "C" "G" "G" "T" "C" "C" "A" "C" "A" "A" "T" "G" "T" "G" "G" "C" "A"
+ [9451] "G" "T" "G" "G" "C" "C" "T" "C" "C" "T" "G" "C" "A" "G" "C" "A" "G" "G"
+ [9469] "T" "A" "C" "T" "C" "C" "T" "A" "T" "C" "T" "G" "G" "G" "C" "G" "A" "A"
+ [9487] "A" "A" "A" "G" "C" "G" "G" "C" "C" "T" "T" "T" "T" "T" "A" "A" "T" "T"
+ [9505] "G" "C" "G" "C" "C" "G" "T" "T" "G" "C" "A" "G" "G" "T" "C" "G" "C" "G"
+ [9523] "A" "G" "T" "C" "G" "G" "A" "A" "A" "A" "A" "C" "A" "A" "T" "C" "G" "T"
+ [9541] "G" "A" "C" "C" "T" "T" "T" "G" "A" "G" "C" "A" "A" "A" "G" "T" "G" "G"
+ [9559] "T" "C" "A" "T" "C" "A" "A" "G" "A" "G" "C" "T" "G" "C" "A" "A" "T" "C"
+ [9577] "A" "G" "G" "A" "G" "T" "T" "A" "T" "C" "T" "C" "C" "T" "G" "C" "T" "C"
+ [9595] "T" "C" "G" "C" "A" "T" "C" "A" "G" "T" "G" "A" "T" "G" "C" "A" "G" "T"
+ [9613] "G" "A" "G" "C" "C" "G" "C" "G" "A" "T" "A" "G" "T" "G" "T" "G" "C" "C"
+ [9631] "T" "A" "A" "T" "G" "A" "G" "T" "G" "C" "G" "C" "C" "A" "A" "A" "T" "G"
+ [9649] "A" "C" "A" "A" "G" "A" "T" "T" "G" "C" "T" "T" "A" "G" "A" "G" "A" "C"
+ [9667] "A" "G" "C" "A" "T" "G" "G" "G" "C" "G" "C" "T" "T" "G" "G" "G" "A" "A"
+ [9685] "G" "C" "T" "C" "C" "C" "G" "G" "T" "C" "T" "A" "T" "G" "T" "G" "T" "A"
+ [9703] "T" "C" "G" "C" "C" "T" "A" "T" "C" "A" "C" "G" "G" "A" "T" "A" "G" "G"
+ [9721] "G" "A" "T" "A" "G" "A" "A" "C" "T" "A" "C" "T" "A" "T" "T" "T" "T" "T"
+ [9739] "T" "G" "T" "T" "A" "T" "G" "A" "C" "C" "T" "C" "T" "G" "T" "G" "G" "C"
+ [9757] "C" "A" "A" "C" "C" "C" "G" "C" "A" "G" "C" "C" "T" "A" "C" "G" "T" "C"
+ [9775] "A" "T" "G" "A" "T" "A" "T" "A" "T" "G" "G" "C" "G" "T" "A" "G" "A" "G"
+ [9793] "T" "A" "T" "A" "T" "A" "T" "A" "C" "A" "T" "T" "T" "G" "A" "C" "C" "T"
+ [9811] "A" "G" "T" "T" "C" "G" "T" "G" "G" "C" "A" "T" "T" "G" "C" "T" "T" "A"
+ [9829] "C" "G" "C" "T" "T" "T" "T" "C" "G" "T" "G" "G" "G" "G" "G" "C" "T" "A"
+ [9847] "T" "C" "C" "A" "C" "C" "C" "C" "C" "A" "A" "C" "C" "A" "T" "T" "G" "G"
+ [9865] "G" "A" "A" "G" "T" "C" "C" "C" "T" "T" "T" "A" "C" "T" "C" "T" "C" "C"
+ [9883] "A" "A" "A" "T" "G" "A" "T" "A" "C" "T" "G" "T" "G" "G" "T" "A" "G" "G"
+ [9901] "T" "T" "A" "A" "A" "T" "A" "A" "T" "A" "A" "G" "A" "G" "T" "G" "C" "A"
+ [9919] "A" "G" "G" "G" "T" "C" "T" "A" "G" "G" "G" "A" "T" "C" "A" "G" "T" "G"
+ [9937] "T" "G" "A" "C" "G" "C" "C" "T" "A" "G" "T" "A" "G" "T" "A" "T" "C" "C"
+ [9955] "A" "C" "T" "C" "G" "G" "T" "G" "T" "T" "T" "T" "G" "A" "T" "A" "A" "A"
+ [9973] "A" "T" "T" "G" "T" "A" "T" "C" "G" "G" "C" "A" "C" "C" "A" "T" "C" "A"
+ [9991] "C" "G" "G" "A" "C" "G" "T" "A" "C" "T" "C" "C" "G" "C" "G" "C" "G" "G"
+[10009] "A" "G" "T" "A" "G" "G" "G" "G" "G" "T" "A" "T" "C" "C" "A" "A" "C" "C"
+[10027] "C" "T" "A" "T" "G" "T" "G" "T" "T" "A" "C" "A" "C" "T" "T" "G" "G" "G"
+[10045] "C" "G" "T" "G" "T" "T" "A" "G" "G" "G" "C" "T" "G" "C" "C" "C" "T" "T"
+[10063] "T" "C" "T" "T" "A" "G" "G" "C" "C" "T" "A" "G" "T" "G" "A" "G" "T" "C"
+[10081] "A" "T" "C" "T" "C" "A" "T" "G" "G" "A" "A" "G" "T" "C" "C" "G" "G" "G"
+[10099] "C" "A" "G" "G" "T" "T" "G" "T" "C" "T" "C" "G" "C" "A" "C" "A" "A" "G"
+[10117] "C" "A" "G" "G" "G" "A" "G" "G" "G" "C" "C" "C" "C" "T" "A" "A" "T" "T"
+[10135] "C" "C" "G" "T" "T" "A" "G" "A" "A" "C" "T" "C" "C" "A" "G" "G" "C" "T"
+[10153] "A" "G" "C" "G" "C" "C" "G" "T" "G" "G" "A" "A" "C" "C" "G" "A" "C" "G"
+[10171] "T" "A" "G" "G" "G" "A" "T" "C" "A" "G" "T" "C" "C" "A" "G" "G" "A" "G"
+[10189] "T" "G" "C" "A" "G" "G" "G" "C" "T" "A" "T" "A" "T" "A" "T" "T" "C" "A"
+[10207] "A" "C" "C" "G" "G" "A" "C" "C" "T" "C" "G" "C" "C" "T" "T" "T" "C" "T"
+[10225] "T" "A" "C" "A" "C" "T" "G" "A" "T" "T" "A" "A" "G" "G" "C" "C" "G" "G"
+[10243] "C" "G" "G" "T" "C" "T" "C" "G" "C" "G" "G" "T" "C" "A" "T" "G" "T" "G"
+[10261] "G" "T" "G" "T" "C" "T" "G" "T" "T" "T" "T" "G" "T" "G" "G" "G" "A" "T"
+[10279] "A" "C" "C" "T" "G" "G" "T" "A" "A" "A" "A" "G" "T" "T" "T" "T" "A" "C"
+[10297] "T" "T" "C" "A" "C" "A" "G" "G" "T" "A" "G" "G" "C" "T" "C" "G" "A" "C"
+[10315] "C" "G" "A" "G" "C" "G" "G" "T" "C" "T" "C" "A" "T" "G" "C" "C" "A" "C"
+[10333] "T" "T" "C" "G" "G" "A" "C" "G" "T" "C" "A" "G" "T" "C" "A" "A" "G" "T"
+[10351] "C" "C" "T" "G" "C" "T" "A" "A" "T" "G" "T" "T" "G" "C" "T" "A" "G" "C"
+[10369] "T" "A" "A" "C" "C" "T" "T" "G" "T" "C" "A" "G" "G" "T" "T" "T" "T" "G"
+[10387] "T" "A" "A" "C" "T" "T" "C" "G" "G" "A" "C" "T" "T" "C" "C" "A" "C" "A"
+[10405] "T" "C" "A" "G" "A" "T" "T" "G" "C" "T" "A" "T" "A" "A" "A" "C" "G" "T"
+[10423] "A" "A" "T" "T" "C" "T" "G" "G" "A" "T" "A" "A" "T" "G" "A" "T" "G" "G"
+[10441] "T" "A" "A" "G" "C" "T" "G" "G" "G" "T" "C" "A" "C" "T" "G" "T" "T" "A"
+[10459] "G" "G" "T" "T" "C" "C" "A" "T" "A" "G" "A" "T" "C" "T" "C" "A" "G" "T"
+[10477] "G" "C" "C" "C" "A" "T" "C" "A" "C" "T" "T" "T" "A" "G" "A" "T" "T" "T"
+[10495] "C" "C" "A" "C" "G" "T" "G" "C" "T" "C" "G" "C" "C" "T" "G" "C" "G" "G"
+[10513] "A" "G" "A" "T" "G" "T" "A" "T" "G" "A" "G" "T" "G" "A" "T" "G" "C" "C"
+[10531] "C" "C" "G" "T" "T" "A" "A" "C" "G" "T" "G" "T" "A" "A" "G" "A" "T" "A"
+[10549] "T" "C" "G" "T" "G" "T" "A" "T" "T" "A" "G" "T" "T" "C" "C" "A" "G" "A"
+[10567] "C" "A" "A" "C" "A" "T" "A" "C" "C" "G" "T" "G" "C" "G" "A" "C" "A" "C"
+[10585] "C" "C" "A" "C" "C" "C" "T" "C" "A" "T" "C" "C" "C" "C" "G" "A" "C" "T"
+[10603] "T" "A" "T" "T" "C" "C" "C" "G" "G" "G" "T" "T" "G" "C" "A" "T" "T" "T"
+[10621] "G" "G" "C" "C" "G" "C" "A" "C" "G" "G" "G" "C" "C" "T" "G" "A" "T" "G"
+[10639] "T" "C" "T" "T" "C" "A" "G" "A" "A" "A" "A" "A" "C" "G" "A" "G" "A" "C"
+[10657] "T" "G" "T" "T" "C" "A" "T" "A" "T" "G" "C" "A" "A" "G" "T" "C" "T" "A"
+[10675] "A" "A" "A" "T" "A" "T" "G" "T" "G" "G" "A" "C" "A" "T" "G" "A" "T" "G"
+[10693] "A" "C" "A" "T" "T" "G" "A" "A" "T" "A" "G" "A" "T" "C" "A" "T" "A" "T"
+[10711] "T" "C" "A" "G" "A" "T" "C" "C" "A" "C" "T" "T" "A" "A" "A" "A" "T" "G"
+[10729] "G" "G" "C" "A" "C" "A" "T" "C" "T" "A" "C" "A" "G" "A" "A" "A" "C" "A"
+[10747] "G" "A" "C" "A" "T" "T" "A" "C" "C" "G" "C" "G" "T" "C" "A" "G" "C" "C"
+[10765] "C" "A" "G" "G" "G" "C" "G" "T" "A" "T" "T" "C" "G" "G" "A" "G" "A" "T"
+[10783] "C" "C" "A" "A" "C" "T" "C" "G" "G" "T" "A" "T" "T" "G" "C" "T" "G" "T"
+[10801] "A" "C" "A" "G" "T" "T" "G" "G" "G" "C" "G" "C" "A" "T" "G" "G" "T" "A"
+[10819] "T" "G" "T" "T" "T" "A" "G" "T" "T" "T" "C" "C" "C" "C" "A" "A" "C" "G"
+[10837] "T" "T" "A" "C" "A" "A" "A" "C" "T" "T" "A" "C" "A" "C" "C" "C" "G" "A"
+[10855] "G" "T" "G" "G" "T" "G" "T" "T" "G" "T" "C" "G" "T" "C" "G" "T" "A" "C"
+[10873] "C" "T" "T" "C" "T" "C" "A" "A" "G" "A" "C" "A" "G" "C" "G" "T" "G" "G"
+[10891] "C" "T" "A" "C" "T" "A" "C" "A" "G" "G" "A" "T" "G" "A" "T" "C" "C" "G"
+[10909] "T" "G" "G" "T" "A" "G" "A" "T" "T" "G" "A" "C" "A" "G" "T" "C" "T" "C"
+[10927] "G" "A" "G" "G" "T" "C" "T" "T" "T" "A" "A" "A" "T" "G" "A" "G" "C" "A"
+[10945] "A" "G" "A" "T" "T" "T" "C" "G" "A" "G" "A" "C" "G" "G" "C" "T" "T" "A"
+[10963] "G" "T" "T" "C" "A" "T" "A" "C" "T" "T" "C" "T" "T" "C" "G" "C" "T" "G"
+[10981] "C" "A" "C" "G" "T" "G" "G" "T" "A" "C" "G" "T" "C" "A" "A" "A" "A" "A"
+[10999] "G" "A" "G" "C" "G" "G" "C" "A" "A" "G" "T" "G" "T" "C" "A" "A" "A" "T"
+[11017] "T" "T" "C" "A" "A" "G" "C" "A" "G" "T" "G" "T" "G" "G" "T" "A" "C" "T"
+[11035] "A" "T" "C" "A" "G" "G" "C" "T" "T" "A" "C" "G" "A" "A" "A" "G" "T" "G"
+[11053] "G" "T" "A" "A" "C" "C" "C" "A" "G" "A" "A" "A" "C" "G" "C" "A" "T" "T"
+[11071] "C" "T" "G" "T" "T" "G" "C" "C" "T" "A" "C" "G" "T" "G" "C" "T" "G" "T"
+[11089] "A" "C" "A" "G" "G" "A" "G" "A" "T" "A" "G" "C" "A" "T" "A" "A" "C" "G"
+[11107] "T" "T" "T" "A" "T" "T" "G" "C" "C" "G" "T" "C" "T" "G" "G" "A" "G" "A"
+[11125] "T" "G" "G" "A" "G" "T" "T" "G" "C" "T" "C" "G" "T" "G" "A" "G" "G" "T"
+[11143] "A" "A" "T" "C" "A" "C" "C" "A" "G" "C" "C" "A" "C" "G" "G" "A" "C" "G"
+[11161] "T" "G" "T" "C" "T" "T" "T" "C" "A" "T" "C" "G" "T" "G" "C" "C" "T" "G"
+[11179] "C" "C" "T" "C" "C" "C" "G" "A" "C" "A" "G" "A" "G" "A" "T" "T" "G" "C"
+[11197] "G" "G" "C" "C" "A" "T" "G" "C" "G" "C" "A" "T" "G" "G" "G" "G" "A" "C"
+[11215] "A" "C" "A" "C" "T" "A" "C" "G" "A" "A" "A" "C" "C" "G" "C" "T" "T" "T"
+[11233] "A" "C" "A" "T" "G" "A" "G" "C" "C" "C" "T" "C" "T" "G" "A" "C" "T" "C"
+[11251] "A" "T" "C" "A" "T" "A" "G" "G" "G" "T" "T" "C" "T" "G" "T" "T" "G" "A"
+[11269] "G" "G" "A" "T" "C" "G" "G" "T" "G" "T" "A" "G" "T" "G" "T" "C" "G" "G"
+[11287] "G" "G" "A" "A" "T" "A" "T" "G" "C" "T" "A" "C" "T" "C" "G" "A" "C" "G"
+[11305] "G" "T" "C" "G" "C" "G" "G" "C" "T" "C" "G" "C" "C" "C" "T" "G" "G" "T"
+[11323] "A" "C" "C" "C" "C" "G" "G" "C" "G" "T" "T" "G" "G" "C" "C" "T" "C" "C"
+[11341] "A" "G" "C" "G" "A" "C" "G" "G" "T" "C" "T" "A" "A" "G" "C" "T" "T" "T"
+[11359] "C" "G" "G" "T" "C" "A" "A" "A" "G" "G" "A" "T" "C" "A" "T" "G" "C" "C"
+[11377] "A" "G" "T" "A" "T" "G" "C" "T" "C" "T" "T" "T" "T" "C" "A" "T" "C" "G"
+[11395] "T" "G" "T" "T" "T" "A" "G" "T" "A" "C" "C" "T" "G" "G" "A" "G" "C" "A"
+[11413] "C" "C" "C" "A" "G" "A" "G" "T" "C" "T" "A" "C" "C" "G" "T" "C" "A" "A"
+[11431] "C" "A" "C" "G" "G" "C" "C" "G" "G" "G" "A" "T" "G" "C" "T" "G" "T" "C"
+[11449] "A" "C" "A" "A" "C" "G" "A" "T" "T" "T" "A" "G" "T" "A" "C" "C" "A" "A"
+[11467] "G" "A" "C" "A" "C" "T" "G" "G" "C" "G" "T" "A" "C" "C" "G" "G" "C" "A"
+[11485] "C" "A" "A" "T" "G" "G" "G" "G" "G" "G" "A" "A" "C" "G" "A" "T" "T" "T"
+[11503] "T" "G" "G" "A" "G" "A" "T" "C" "A" "C" "G" "T" "A" "G" "G" "G" "T" "C"
+[11521] "A" "C" "A" "G" "C" "A" "G" "C" "A" "C" "G" "A" "C" "G" "A" "G" "A" "T"
+[11539] "G" "A" "C" "A" "A" "T" "T" "T" "A" "C" "C" "A" "A" "C" "C" "G" "G" "C"
+[11557] "G" "G" "A" "C" "C" "T" "A" "T" "T" "G" "A" "A" "T" "C" "A" "G" "G" "A"
+[11575] "C" "T" "G" "G" "T" "A" "G" "T" "T" "C" "C" "C" "C" "G" "C" "G" "T" "C"
+[11593] "G" "A" "C" "A" "G" "T" "C" "T" "C" "C" "C" "A" "C" "C" "T" "C" "A" "G"
+[11611] "A" "C" "G" "C" "C" "T" "A" "A" "G" "T" "T" "C" "T" "C" "T" "A" "C" "A"
+[11629] "C" "C" "C" "C" "A" "C" "T" "C" "A" "T" "G" "A" "T" "G" "C" "C" "A" "G"
+[11647] "C" "T" "G" "C" "T" "C" "G" "C" "T" "G" "C" "C" "G" "T" "C" "A" "G" "C"
+[11665] "A" "A" "A" "A" "A" "T" "C" "T" "G" "G" "A" "T" "T" "G" "G" "A" "G" "A"
+[11683] "A" "A" "G" "C" "T" "G" "T" "T" "C" "A" "G" "T" "G" "A" "A" "G" "G" "T"
+[11701] "T" "G" "G" "C" "T" "T" "A" "T" "T" "G" "C" "T" "A" "T" "T" "C" "T" "T"
+[11719] "T" "C" "T" "A" "G" "T" "C" "T" "T" "T" "C" "T" "C" "A" "T" "G" "T" "C"
+[11737] "G" "G" "A" "C" "T" "T" "A" "G" "C" "T" "A" "G" "G" "T" "A" "A" "G" "T"
+[11755] "T" "G" "G" "T" "A" "G" "C" "A" "T" "C" "G" "T" "C" "G" "C" "T" "C" "C"
+[11773] "C" "A" "G" "C" "A" "G" "T" "A" "C" "G" "T" "T" "A" "C" "C" "A" "G" "G"
+[11791] "C" "C" "C" "G" "T" "C" "C" "T" "A" "A" "A" "C" "A" "G" "G" "C" "T" "A"
+[11809] "T" "A" "C" "A" "T" "T" "G" "C" "T" "G" "T" "C" "G" "T" "T" "G" "T" "T"
+[11827] "A" "A" "C" "A" "C" "C" "A" "C" "T" "G" "T" "C" "G" "C" "G" "T" "G" "T"
+[11845] "C" "C" "A" "G" "G" "A" "A" "A" "G" "T" "T" "T" "A" "A" "G" "A" "C" "G"
+[11863] "A" "T" "C" "G" "T" "G" "T" "A" "A" "A" "C" "T" "C" "C" "C" "G" "C" "C"
+[11881] "G" "T" "G" "A" "G" "G" "C" "G" "A" "T" "A" "G" "A" "T" "C" "T" "T" "G"
+[11899] "T" "T" "C" "G" "A" "T" "C" "T" "T" "C" "G" "A" "C" "A" "A" "G" "C" "G"
+[11917] "C" "C" "A" "A" "C" "T" "A" "G" "T" "A" "C" "T" "T" "T" "A" "G" "A" "A"
+[11935] "C" "C" "G" "T" "A" "C" "A" "C" "G" "G" "T" "T" "T" "T" "T" "T" "A" "C"
+[11953] "T" "G" "G" "C" "A" "T" "G" "G" "C" "A" "C" "G" "G" "T" "A" "T" "G" "A"
+[11971] "T" "T" "T" "G" "C" "G" "G" "C" "C" "C" "A" "C" "G" "C" "G" "G" "G" "A"
+[11989] "A" "G" "T" "C" "C" "T" "A" "A" "C" "C" "G" "A" "A" "G" "A" "T" "G" "A"
+[12007] "A" "A" "T" "T" "T" "G" "A" "G" "G" "T" "G" "G" "A" "G" "A" "G" "G" "T"
+[12025] "C" "G" "A" "A" "G" "C" "A" "C" "T" "T" "T" "C" "T" "T" "A" "T" "G" "A"
+[12043] "G" "A" "A" "G" "A" "G" "G" "T" "A" "A" "G" "G" "T" "G" "C" "A" "G" "T"
+[12061] "C" "A" "G" "T" "T" "A" "G" "G" "G" "G" "T" "G" "A" "T" "C" "C" "T" "C"
+[12079] "C" "T" "T" "A" "A" "A" "T" "A" "C" "C" "G" "G" "A" "T" "G" "A" "C" "A"
+[12097] "G" "A" "C" "G" "A" "T" "G" "C" "C" "C" "A" "T" "T" "G" "G" "T" "A" "A"
+[12115] "T" "C" "A" "G" "A" "C" "T" "A" "T" "T" "C" "C" "T" "T" "T" "G" "T" "G"
+[12133] "G" "T" "T" "G" "G" "G" "C" "A" "A" "C" "A" "A" "A" "G" "A" "C" "A" "C"
+[12151] "G" "G" "T" "C" "C" "T" "T" "A" "G" "A" "C" "C" "G" "C" "C" "G" "G" "T"
+[12169] "G" "T" "T" "G" "A" "T" "G" "T" "C" "C" "A" "T" "A" "C" "T" "T" "A" "C"
+[12187] "G" "T" "G" "T" "C" "T" "C" "G" "T" "G" "G" "T" "G" "G" "C" "G" "T" "C"
+[12205] "G" "A" "C" "A" "C" "A" "A" "A" "G" "G" "A" "T" "G" "A" "A" "A" "C" "G"
+[12223] "T" "A" "C" "T" "C" "T" "A" "C" "G" "A" "T" "G" "G" "A" "A" "C" "A" "G"
+[12241] "T" "A" "A" "A" "T" "G" "G" "C" "T" "A" "T" "G" "A" "A" "C" "A" "C" "T"
+[12259] "A" "G" "G" "G" "A" "A" "T" "T" "A" "T" "T" "A" "C" "A" "A" "C" "G" "A"
+[12277] "A" "A" "T" "G" "C" "C" "G" "A" "G" "C" "C" "C" "C" "G" "A" "C" "C" "T"
+[12295] "G" "A" "C" "T" "A" "G" "T" "A" "G" "T" "T" "T" "T" "C" "C" "C" "A" "G"
+[12313] "T" "T" "T" "T" "T" "G" "C" "A" "A" "C" "T" "A" "A" "C" "C" "C" "C" "G"
+[12331] "C" "C" "G" "T" "C" "T" "A" "C" "G" "T" "C" "T" "G" "G" "C" "T" "G" "G"
+[12349] "C" "T" "A" "G" "G" "G" "A" "T" "A" "C" "C" "T" "G" "C" "C" "A" "A" "G"
+[12367] "T" "T" "T" "G" "A" "C" "G" "G" "T" "C" "G" "A" "C" "G" "C" "T" "G" "A"
+[12385] "C" "G" "C" "A" "G" "A" "G" "G" "C" "A" "G" "G" "G" "A" "C" "T" "G" "G"
+[12403] "T" "A" "C" "T" "G" "A" "G" "A" "T" "C" "C" "G" "G" "C" "T" "A" "C" "T"
+[12421] "C" "T" "T" "T" "C" "C" "C" "T" "T" "C" "A" "C" "C" "C" "C" "A" "A" "T"
+[12439] "C" "C" "G" "A" "G" "A" "C" "A" "A" "G" "A" "A" "A" "A" "A" "C" "G" "C"
+[12457] "C" "T" "T" "A" "G" "T" "G" "G" "A" "C" "C" "T" "T" "T" "C" "T" "A" "T"
+[12475] "C" "C" "A" "C" "A" "A" "T" "T" "C" "T" "C" "T" "T" "C" "G" "C" "T" "G"
+[12493] "A" "T" "T" "T" "G" "G" "C" "G" "T" "G" "G" "G" "G" "A" "G" "G" "G" "G"
+[12511] "A" "C" "T" "G" "G" "C" "G" "C" "C" "C" "A" "C" "A" "A" "A" "C" "G" "A"
+[12529] "T" "T" "T" "A" "G" "T" "C" "G" "G" "G" "T" "A" "C" "A" "G" "T" "A" "G"
+[12547] "C" "A" "T" "A" "A" "A" "G" "A" "G" "T" "A" "C" "T" "T" "T" "G" "T" "A"
+[12565] "G" "G" "T" "G" "T" "G" "G" "T" "C" "T" "A" "T" "G" "G" "G" "C" "T" "G"
+[12583] "T" "C" "C" "C" "C" "A" "T" "A" "C" "C" "G" "C" "G" "T" "A" "T" "G" "A"
+[12601] "C" "G" "G" "T" "G" "A" "C" "G" "T" "G" "A" "T" "G" "G" "G" "A" "T" "G"
+[12619] "G" "G" "C" "A" "C" "T" "C" "A" "A" "A" "A" "C" "G" "A" "A" "C" "A" "T"
+[12637] "T" "G" "G" "G" "C" "A" "G" "A" "A" "C" "A" "A" "G" "A" "G" "C" "C" "T"
+[12655] "T" "C" "C" "G" "G" "T" "G" "G" "C" "A" "C" "G" "A" "G" "A" "T" "T" "T"
+[12673] "T" "C" "T" "G" "C" "A" "A" "T" "C" "A" "T" "T" "G" "G" "G" "A" "A" "C"
+[12691] "A" "T" "G" "G" "T" "C" "A" "G" "G" "A" "C" "C" "T" "T" "C" "G" "T" "G"
+[12709] "G" "A" "A" "C" "G" "C" "T" "G" "C" "G" "G" "C" "A" "A" "A" "A" "G" "C"
+[12727] "C" "C" "T" "A" "C" "T" "C" "G" "G" "C" "C" "A" "G" "T" "A" "C" "G" "G"
+[12745] "C" "T" "T" "T" "G" "G" "A" "A" "A" "G" "C" "C" "C" "T" "G" "A" "C" "G"
+[12763] "A" "T" "T" "A" "T" "T" "C" "G" "T" "A" "G" "A" "A" "G" "G" "C" "A" "A"
+[12781] "G" "T" "A" "T" "T" "C" "T" "C" "G" "T" "T" "A" "G" "G" "T" "C" "A" "G"
+[12799] "C" "C" "A" "T" "G" "A" "C" "C" "C" "G" "A" "T" "C" "A" "C" "G" "C" "T"
+[12817] "A" "A" "T" "T" "T" "T" "A" "G" "C" "A" "A" "A" "G" "T" "A" "A" "C" "A"
+[12835] "C" "G" "T" "T" "G" "C" "T" "A" "C" "C" "A" "C" "G" "T" "A" "C" "T" "C"
+[12853] "A" "G" "G" "C" "A" "G" "C" "A" "A" "G" "C" "T" "C" "G" "G" "T" "T" "A"
+[12871] "T" "G" "T" "G" "G" "C" "A" "G" "G" "G" "C" "A" "G" "G" "C" "T" "T" "G"
+[12889] "G" "C" "T" "T" "C" "T" "T" "C" "T" "C" "A" "A" "A" "A" "T" "C" "G" "G"
+[12907] "A" "C" "A" "C" "A" "A" "C" "G" "A" "C" "G" "A" "T" "T" "T" "T" "A" "G"
+[12925] "A" "A" "G" "C" "T" "T" "T" "C" "G" "A" "T" "A" "T" "C" "T" "G" "A" "T"
+[12943] "G" "C" "G" "G" "A" "T" "G" "T" "C" "T" "T" "C" "C" "C" "C" "G" "A" "C"
+[12961] "A" "G" "T" "A" "G" "C" "C" "C" "C" "A" "A" "A" "C" "C" "A" "C" "C" "G"
+[12979] "G" "A" "T" "A" "A" "G" "C" "G" "C" "C" "A" "A" "T" "C" "G" "C" "T" "A"
+[12997] "A" "T" "T" "T" "G" "T" "A" "G" "A" "C" "G" "A" "C" "C" "G" "T" "A" "A"
+[13015] "G" "T" "T" "T" "T" "G" "A" "T" "A" "C" "G" "G" "A" "A" "T" "T" "C" "G"
+[13033] "A" "T" "T" "T" "C" "T" "A" "T" "T" "T" "G" "G" "T" "C" "C" "A" "G" "A"
+[13051] "T" "T" "A" "G" "T" "G" "A" "G" "G" "T" "G" "C" "T" "A" "T" "G" "G" "C"
+[13069] "T" "G" "A" "A" "A" "T" "C" "C" "T" "C" "T" "G" "C" "G" "A" "A" "T" "C"
+[13087] "C" "G" "A" "A" "A" "C" "A" "C" "A" "T" "T" "A" "C" "A" "A" "G" "A" "C"
+[13105] "T" "A" "T" "T" "G" "A" "T" "G" "G" "A" "A" "A" "G" "G" "A" "C" "C" "T"
+[13123] "C" "T" "C" "G" "G" "T" "T" "C" "A" "G" "A" "T" "T" "A" "C" "T" "A" "G"
+[13141] "C" "C" "G" "C" "A" "A" "C" "T" "C" "T" "C" "G" "T" "C" "C" "G" "A" "G"
+[13159] "C" "A" "G" "A" "C" "T" "G" "C" "C" "A" "T" "T" "G" "A" "A" "G" "T" "C"
+[13177] "C" "G" "A" "A" "C" "T" "G" "A" "C" "A" "G" "G" "A" "C" "A" "C" "G" "A"
+[13195] "T" "T" "T" "A" "A" "C" "T" "T" "A" "G" "A" "G" "T" "A" "A" "T" "T" "T"
+[13213] "A" "A" "A" "T" "G" "A" "C" "A" "T" "T" "C" "A" "A" "T" "C" "A" "G" "T"
+[13231] "G" "A" "C" "A" "T" "C" "C" "C" "A" "G" "C" "C" "A" "C" "A" "T" "G" "A"
+[13249] "G" "A" "T" "A" "C" "A" "T" "T" "T" "T" "G" "C" "G" "A" "C" "T" "G" "C"
+[13267] "G" "A" "A" "T" "C" "G" "T" "T" "A" "C" "C" "A" "T" "A" "A" "C" "C" "C"
+[13285] "G" "A" "C" "A" "T" "C" "T" "T" "C" "G" "G" "G" "C" "C" "T" "C" "G" "C"
+[13303] "T" "A" "G" "A" "A" "G" "C" "A" "T" "C" "G" "G" "G" "G" "T" "C" "C" "A"
+[13321] "G" "T" "T" "T" "G" "C" "G" "A" "G" "A" "T" "G" "A" "G" "C" "T" "A" "A"
+[13339] "G" "G" "G" "G" "G" "T" "T" "T" "C" "C" "T" "C" "G" "A" "G" "G" "A" "C"
+[13357] "T" "T" "C" "A" "T" "A" "C" "T" "A" "G" "G" "G" "A" "T" "A" "A" "T" "C"
+[13375] "A" "T" "G" "T" "C" "T" "C" "T" "T" "G" "G" "T" "T" "T" "G" "A" "A" "C"
+[13393] "A" "T" "T" "G" "T" "G" "A" "T" "G" "C" "G" "T" "T" "T" "C" "G" "G" "C"
+[13411] "A" "T" "A" "G" "G" "G" "A" "T" "C" "A" "T" "C" "G" "C" "A" "C" "C" "C"
+[13429] "C" "C" "A" "A" "C" "A" "C" "G" "A" "T" "C" "A" "G" "T" "T" "G" "C" "A"
+[13447] "A" "T" "C" "G" "G" "G" "A" "G" "G" "G" "A" "G" "C" "T" "A" "A" "G" "C"
+[13465] "C" "C" "C" "C" "T" "G" "A" "G" "T" "G" "G" "G" "C" "A" "T" "A" "A" "G"
+[13483] "A" "G" "G" "A" "G" "A" "T" "C" "A" "G" "A" "G" "G" "C" "T" "C" "C" "C"
+[13501] "T" "C" "T" "G" "C" "T" "A" "T" "C" "G" "G" "C" "A" "G" "A" "G" "G" "C"
+[13519] "T" "A" "A" "T" "G" "G" "T" "A" "A" "C" "G" "C" "G" "G" "T" "G" "A" "C"
+[13537] "T" "G" "T" "A" "A" "C" "G" "G" "G" "T" "A" "G" "G" "T" "G" "T" "A" "G"
+[13555] "G" "T" "C" "T" "T" "G" "A" "C" "A" "G" "C" "C" "C" "T" "C" "G" "C" "G"
+[13573] "C" "G" "T" "T" "T" "C" "A" "A" "G" "C" "A" "A" "T" "G" "T" "G" "A" "C"
+[13591] "C" "A" "A" "A" "T" "C" "C" "C" "G" "A" "A" "T" "A" "G" "T" "G" "G" "G"
+[13609] "A" "A" "G" "T" "A" "G" "G" "T" "T" "G" "C" "T" "T" "A" "T" "G" "T" "A"
+[13627] "C" "G" "A" "G" "C" "C" "G" "C" "C" "T" "A" "C" "G" "G" "C" "A" "C" "C"
+[13645] "T" "A" "C" "A" "G" "A" "G" "T" "C" "T" "G" "G" "T" "C" "C" "A" "T" "C"
+[13663] "T" "T" "A" "A" "G" "A" "A" "A" "C" "G" "C" "T" "A" "C" "T" "A" "G" "G"
+[13681] "T" "A" "A" "G" "T" "G" "A" "C" "G" "G" "G" "G" "C" "T" "T" "A" "A" "T"
+[13699] "T" "T" "G" "C" "T" "C" "A" "G" "A" "C" "T" "T" "T" "T" "G" "T" "C" "G"
+[13717] "T" "C" "C" "G" "A" "G" "C" "T" "C" "C" "G" "T" "A" "C" "T" "C" "T" "C"
+[13735] "T" "G" "T" "C" "A" "C" "G" "T" "C" "G" "T" "A" "G" "C" "C" "T" "C" "C"
+[13753] "C" "C" "A" "A" "G" "T" "T" "C" "C" "G" "C" "T" "T" "C" "C" "T" "G" "G"
+[13771] "A" "A" "G" "T" "G" "T" "G" "C" "G" "A" "C" "G" "A" "G" "A" "C" "G" "T"
+[13789] "G" "G" "G" "A" "T" "A" "A" "A" "A" "T" "G" "C" "A" "A" "G" "T" "C" "A"
+[13807] "A" "C" "G" "G" "G" "A" "G" "C" "A" "T" "C" "T" "G" "C" "A" "G" "T" "T"
+[13825] "A" "C" "T" "A" "T" "G" "G" "G" "G" "A" "A" "T" "G" "C" "T" "G" "G" "A"
+[13843] "A" "C" "A" "A" "A" "C" "A" "C" "T" "C" "A" "C" "A" "A" "G" "C" "A" "T"
+[13861] "A" "A" "T" "A" "G" "T" "T" "A" "T" "C" "A" "T" "G" "T" "A" "A" "C" "G"
+[13879] "C" "C" "G" "C" "T" "T" "G" "G" "T" "G" "G" "C" "G" "T" "G" "C" "C" "G"
+[13897] "T" "A" "T" "A" "T" "T" "G" "A" "T" "C" "A" "G" "A" "A" "T" "G" "A" "A"
+[13915] "G" "G" "T" "C" "C" "C" "A" "A" "A" "C" "A" "C" "G" "C" "C" "A" "T" "T"
+[13933] "A" "C" "A" "G" "T" "G" "T" "G" "A" "C" "A" "T" "G" "C" "A" "C" "A" "G"
+[13951] "T" "T" "A" "G" "G" "C" "T" "C" "A" "G" "C" "T" "C" "A" "T" "G" "C" "A"
+[13969] "T" "A" "A" "A" "A" "A" "G" "A" "C" "C" "G" "C" "A" "T" "C" "C" "C" "G"
+[13987] "A" "C" "C" "C" "A" "A" "T" "G" "G" "C" "G" "C" "A" "G" "T" "C" "T" "G"
+[14005] "C" "G" "T" "A" "G" "G" "A" "C" "T" "T" "T" "T" "T" "G" "C" "C" "T" "C"
+[14023] "A" "T" "G" "C" "A" "A" "C" "C" "A" "A" "A" "T" "G" "A" "C" "A" "C" "T"
+[14041] "G" "T" "C" "T" "C" "T" "A" "C" "C" "G" "A" "T" "T" "A" "A" "T" "G" "A"
+[14059] "G" "T" "G" "T" "G" "T" "C" "T" "G" "C" "T" "C" "T" "C" "C" "A" "G" "A"
+[14077] "A" "T" "C" "G" "G" "T" "C" "C" "C" "G" "A" "A" "T" "C" "A" "G" "C" "C"
+[14095] "C" "C" "A" "A" "T" "C" "A" "A" "T" "T" "T" "A" "C" "T" "C" "G" "G" "G"
+[14113] "A" "G" "G" "G" "G" "A" "A" "A" "A" "A" "G" "C" "G" "G" "A" "C" "G" "T"
+[14131] "T" "G" "C" "A" "C" "C" "A" "T" "C" "G" "C" "T" "C" "C" "T" "T" "T" "A"
+[14149] "A" "G" "C" "G" "A" "C" "C" "T" "T" "A" "T" "C" "A" "C" "C" "T" "T" "T"
+[14167] "T" "C" "C" "C" "G" "T" "G" "C" "C" "G" "C" "G" "A" "G" "C" "T" "T" "G"
+[14185] "T" "C" "C" "A" "A" "T" "C" "A" "A" "T" "T" "G" "G" "T" "C" "G" "G" "A"
+[14203] "A" "G" "G" "A" "C" "C" "T" "C" "C" "A" "T" "C" "A" "G" "A" "A" "C" "T"
+[14221] "T" "A" "C" "C" "A" "A" "T" "C" "A" "A" "G" "T" "A" "G" "G" "T" "T" "T"
+[14239] "A" "A" "C" "T" "G" "G" "C" "G" "G" "T" "G" "C" "C" "A" "C" "A" "C" "A"
+[14257] "A" "A" "C" "G" "A" "G" "G" "T" "G" "G" "G" "T" "T" "T" "T" "G" "G" "C"
+[14275] "A" "G" "G" "T" "T" "C" "C" "G" "C" "C" "C" "G" "T" "C" "C" "A" "G" "A"
+[14293] "C" "G" "G" "T" "A" "A" "A" "C" "T" "C" "G" "G" "A" "C" "G" "T" "A" "T"
+[14311] "C" "C" "G" "C" "G" "A" "C" "C" "A" "A" "G" "C" "C" "T" "T" "G" "T" "T"
+[14329] "G" "A" "C" "G" "C" "G" "G" "A" "T" "T" "G" "G" "A" "T" "T" "G" "G" "T"
+[14347] "A" "G" "T" "A" "A" "T" "C" "C" "A" "G" "G" "A" "C" "C" "G" "C" "A" "A"
+[14365] "C" "T" "C" "C" "C" "T" "A" "A" "G" "T" "C" "G" "C" "A" "G" "G" "T" "G"
+[14383] "C" "C" "T" "T" "A" "A" "G" "T" "C" "G" "C" "C" "C" "T" "C" "T" "A" "A"
+[14401] "G" "T" "T" "G" "G" "C" "A" "T" "G" "A" "T" "A" "A" "C" "G" "C" "C" "T"
+[14419] "A" "G" "A" "A" "A" "G" "C" "A" "C" "C" "A" "A" "C" "G" "T" "A" "C" "G"
+[14437] "A" "C" "C" "T" "T" "A" "A" "A" "A" "G" "A" "G" "G" "A" "C" "T" "C" "T"
+[14455] "T" "T" "T" "G" "A" "G" "C" "A" "A" "G" "A" "T" "A" "G" "G" "T" "G" "G"
+[14473] "T" "T" "C" "G" "G" "T" "G" "G" "C" "A" "G" "C" "A" "G" "C" "T" "C" "T"
+[14491] "C" "C" "G" "C" "T" "G" "C" "G" "T" "T" "C" "T" "G" "G" "C" "T" "C" "T"
+[14509] "C" "G" "C" "A" "G" "G" "T" "T" "T" "A" "A" "C" "C" "A" "A" "A" "A" "A"
+[14527] "C" "A" "G" "G" "C" "T" "G" "C" "T" "A" "G" "C" "G" "T" "T" "G" "G" "A"
+[14545] "C" "A" "C" "T" "C" "G" "T" "T" "C" "C" "C" "G" "A" "G" "G" "A" "C" "A"
+[14563] "C" "T" "G" "T" "A" "A" "T" "C" "C" "T" "T" "T" "G" "A" "G" "C" "A" "C"
+[14581] "C" "G" "A" "G" "T" "G" "T" "A" "C" "C" "A" "G" "G" "T" "G" "T" "T" "G"
+[14599] "G" "A" "A" "C" "T" "T" "C" "C" "G" "A" "T" "G" "C" "C" "G" "G" "A" "C"
+[14617] "C" "C" "G" "C" "A" "C" "G" "T" "T" "C" "G" "C" "T" "A" "G" "T" "T" "C"
+[14635] "A" "C" "T" "A" "T" "T" "G" "A" "G" "A" "A" "A" "A" "C" "G" "A" "A" "A"
+[14653] "G" "T" "A" "T" "C" "T" "A" "T" "G" "T" "T" "T" "T" "G" "A" "A" "T" "T"
+[14671] "T" "C" "A" "G" "A" "T" "G" "C" "C" "T" "C" "T" "T" "G" "C" "G" "T" "G"
+[14689] "C" "C" "A" "A" "T" "C" "T" "A" "T" "C" "C" "T" "T" "G" "G" "A" "C" "T"
+[14707] "A" "A" "A" "G" "G" "C" "C" "C" "A" "C" "A" "T" "C" "G" "G" "A" "A" "A"
+[14725] "G" "A" "C" "G" "G" "A" "G" "A" "T" "G" "C" "T" "C" "T" "A" "G" "C" "G"
+[14743] "T" "G" "A" "T" "C" "C" "A" "T" "G" "A" "A" "T" "A" "G" "T" "A" "C" "T"
+[14761] "A" "G" "G" "C" "A" "C" "G" "T" "T" "T" "T" "T" "T" "C" "G" "C" "C" "A"
+[14779] "T" "A" "T" "G" "C" "G" "C" "G" "G" "C" "A" "A" "T" "T" "T" "C" "G" "C"
+[14797] "G" "T" "G" "C" "C" "G" "A" "T" "A" "A" "T" "T" "C" "G" "T" "G" "A" "A"
+[14815] "A" "A" "C" "T" "C" "T" "G" "A" "T" "G" "G" "G" "T" "C" "G" "C" "C" "G"
+[14833] "C" "G" "C" "G" "A" "T" "G" "G" "A" "C" "T" "C" "A" "G" "G" "T" "A" "T"
+[14851] "A" "C" "T" "G" "C" "G" "G" "T" "G" "T" "G" "A" "C" "T" "C" "A" "A" "A"
+[14869] "A" "C" "G" "A" "A" "G" "A" "C" "T" "G" "C" "A" "G" "A" "T" "C" "T" "C"
+[14887] "A" "G" "C" "T" "T" "A" "C" "A" "A" "A" "G" "A" "T" "C" "G" "A" "G" "A"
+[14905] "C" "C" "T" "A" "G" "C" "C" "G" "G" "G" "C" "C" "T" "A" "C" "G" "C" "T"
+[14923] "T" "G" "T" "C" "G" "T" "T" "C" "T" "A" "T" "T" "T" "G" "G" "C" "T" "T"
+[14941] "C" "T" "C" "T" "T" "T" "A" "T" "C" "A" "C" "C" "T" "G" "C" "A" "T" "T"
+[14959] "C" "G" "C" "A" "T" "T" "T" "A" "T" "C" "G" "C" "G" "T" "T" "A" "C" "A"
+[14977] "G" "T" "G" "A" "G" "G" "T" "A" "G" "G" "A" "A" "A" "G" "C" "G" "A" "C"
+[14995] "G" "T" "C" "T" "A" "A" "A" "A" "G" "C" "A" "T" "A" "C" "T" "G" "G" "C"
+[15013] "C" "C" "A" "G" "C" "A" "T" "G" "A" "A" "T" "A" "C" "A" "C" "G" "G" "T"
+[15031] "G" "A" "C" "A" "C" "T" "T" "C" "T" "T" "G" "C" "A" "A" "G" "C" "G" "C"
+[15049] "T" "C" "G" "G" "G" "G" "C" "G" "A" "A" "G" "T" "A" "G" "A" "A" "C" "T"
+[15067] "T" "G" "G" "G" "C" "A" "A" "G" "A" "C" "C" "C" "G" "T" "A" "T" "T" "C"
+[15085] "C" "T" "C" "C" "T" "G" "T" "A" "G" "T" "T" "C" "T" "A" "T" "A" "T" "C"
+[15103] "C" "C" "C" "C" "C" "A" "T" "A" "A" "C" "A" "T" "T" "C" "C" "A" "G" "C"
+[15121] "T" "A" "C" "C" "T" "C" "G" "A" "T" "T" "T" "A" "T" "A" "T" "A" "C" "G"
+[15139] "T" "G" "C" "T" "T" "A" "T" "C" "A" "A" "C" "G" "T" "A" "A" "T" "G" "T"
+[15157] "G" "C" "T" "G" "C" "C" "A" "C" "C" "A" "A" "T" "A" "C" "G" "A" "G" "C"
+[15175] "A" "G" "C" "C" "A" "T" "G" "T" "C" "C" "T" "C" "T" "G" "G" "C" "A" "T"
+[15193] "C" "A" "C" "C" "T" "T" "C" "A" "T" "G" "A" "A" "G" "T" "A" "G" "C" "C"
+[15211] "C" "T" "G" "A" "A" "A" "C" "G" "C" "T" "G" "G" "C" "T" "C" "C" "T" "C"
+[15229] "C" "C" "A" "T" "C" "C" "C" "G" "A" "T" "C" "T" "T" "A" "T" "C" "G" "C"
+[15247] "C" "G" "C" "G" "T" "T" "T" "T" "A" "C" "C" "A" "A" "A" "C" "C" "G" "C"
+[15265] "A" "C" "T" "G" "T" "T" "C" "G" "T" "T" "C" "C" "G" "A" "C" "C" "A" "G"
+[15283] "T" "C" "A" "A" "T" "A" "C" "G" "T" "A" "G" "A" "T" "C" "T" "A" "C" "A"
+[15301] "G" "A" "C" "A" "A" "G" "A" "G" "C" "C" "A" "A" "C" "T" "T" "T" "C" "A"
+[15319] "C" "A" "A" "C" "C" "A" "T" "A" "A" "A" "G" "T" "T" "G" "G" "G" "A" "A"
+[15337] "G" "A" "A" "A" "A" "T" "A" "G" "T" "T" "A" "G" "C" "A" "T" "A" "C" "C"
+[15355] "G" "A" "G" "T" "T" "A" "C" "C" "G" "T" "C" "A" "A" "A" "G" "A" "G" "A"
+[15373] "T" "A" "A" "T" "T" "T" "A" "T" "G" "T" "T" "G" "A" "C" "C" "G" "C" "G"
+[15391] "A" "C" "T" "T" "A" "C" "A" "G" "T" "A" "G" "G" "C" "C" "G" "T" "G" "C"
+[15409] "G" "A" "G" "T" "G" "C" "G" "C" "T" "T" "G" "C" "C" "G" "G" "T" "T" "C"
+[15427] "T" "C" "G" "C" "G" "G" "A" "A" "T" "T" "A" "G" "C" "G" "T" "G" "A" "G"
+[15445] "T" "C" "C" "A" "C" "T" "C" "T" "T" "C" "T" "T" "C" "G" "T" "C" "G" "G"
+[15463] "A" "T" "A" "T" "A" "A" "A" "C" "G" "T" "A" "A" "G" "C" "G" "C" "T" "T"
+[15481] "C" "T" "T" "G" "T" "G" "C" "G" "A" "A" "G" "T" "T" "G" "C" "A" "G" "G"
+[15499] "G" "C" "A" "C" "G" "C" "G" "A" "C" "A" "C" "A" "C" "T" "C" "T" "G" "T"
+[15517] "T" "T" "C" "A" "C" "G" "G" "C" "A" "T" "T" "C" "T" "A" "C" "G" "A" "A"
+[15535] "G" "A" "T" "G" "T" "T" "G" "A" "A" "A" "C" "T" "T" "C" "A" "C" "C" "C"
+[15553] "T" "C" "C" "A" "T" "T" "T" "A" "A" "G" "G" "T" "C" "T" "A" "T" "A" "G"
+[15571] "A" "T" "A" "G" "T" "G" "G" "T" "T" "G" "A" "G" "G" "T" "G" "T" "G" "T"
+[15589] "G" "A" "A" "G" "G" "C" "G" "A" "C" "C" "C" "T" "T" "G" "A" "C" "A" "C"
+[15607] "A" "A" "C" "A" "G" "A" "G" "T" "A" "G" "C" "A" "T" "C" "T" "C" "C" "A"
+[15625] "A" "C" "G" "T" "G" "C" "C" "C" "A" "C" "G" "T" "G" "C" "C" "T" "C" "C"
+[15643] "C" "T" "G" "C" "T" "C" "G" "A" "G" "C" "G" "A" "C" "T" "C" "T" "C" "C"
+[15661] "A" "C" "C" "C" "A" "C" "C" "C" "T" "C" "A" "T" "G" "C" "C" "C" "G" "A"
+[15679] "T" "C" "T" "G" "A" "C" "T" "T" "C" "T" "T" "C" "T" "G" "C" "C" "A" "T"
+[15697] "T" "A" "A" "T" "G" "G" "T" "C" "G" "G" "G" "G" "T" "A" "T" "G" "A" "T"
+[15715] "C" "A" "C" "T" "C" "T" "A" "A" "A" "G" "C" "T" "G" "A" "T" "T" "G" "G"
+[15733] "C" "C" "C" "G" "C" "A" "T" "A" "T" "C" "A" "G" "C" "C" "C" "A" "G" "A"
+[15751] "T" "G" "G" "T" "A" "T" "T" "G" "T" "G" "C" "C" "C" "C" "A" "A" "T" "C"
+[15769] "T" "C" "C" "G" "G" "A" "A" "C" "C" "T" "A" "G" "A" "T" "C" "C" "T" "G"
+[15787] "C" "A" "T" "A" "T" "T" "C" "A" "C" "G" "A" "T" "G" "A" "T" "A" "A" "G"
+[15805] "T" "T" "T" "A" "C" "C" "G" "C" "C" "T" "A" "C" "C" "A" "C" "G" "C" "G"
+[15823] "T" "T" "A" "A" "T" "G" "G" "A" "C" "T" "T" "T" "G" "T" "T" "T" "T" "A"
+[15841] "C" "C" "C" "G" "C" "C" "T" "A" "T" "A" "T" "T" "T" "G" "T" "G" "T" "T"
+[15859] "A" "C" "A" "A" "T" "T" "G" "T" "G" "G" "C" "A" "T" "C" "A" "T" "A" "A"
+[15877] "T" "G" "A" "C" "C" "C" "G" "T" "T" "G" "A" "G" "A" "C" "A" "A" "A" "C"
+[15895] "G" "C" "T" "A" "T" "T" "G" "G" "A" "G" "A" "G" "G" "A" "T" "G" "A" "A"
+[15913] "C" "A" "G" "G" "T" "G" "G" "G" "A" "C" "T" "T" "G" "C" "T" "G" "A" "G"
+[15931] "T" "G" "T" "G" "A" "T" "T" "C" "G" "G" "C" "C" "T" "T" "C" "G" "G" "A"
+[15949] "A" "G" "A" "A" "G" "G" "G" "A" "G" "T" "G" "T" "T" "T" "C" "G" "A" "A"
+[15967] "C" "T" "T" "T" "A" "G" "G" "C" "G" "G" "T" "A" "A" "T" "G" "A" "C" "T"
+[15985] "A" "G" "T" "C" "C" "T" "T" "A" "C" "C" "C" "C" "T" "C" "G" "G" "T" "T"
+[16003] "A" "G" "G" "G" "C" "T" "A" "T" "T" "T" "G" "T" "A" "T" "G" "T" "A" "A"
+[16021] "C" "G" "C" "T" "A" "C" "C" "T" "T" "A" "A" "T" "T" "T" "C" "C" "T" "C"
+[16039] "A" "C" "C" "A" "A" "G" "A" "A" "T" "G" "A" "G" "G" "T" "C" "T" "G" "A"
+[16057] "T" "G" "A" "T" "A" "A" "T" "A" "A" "T" "A" "A" "A" "C" "T" "A" "G" "T"
+[16075] "G" "A" "A" "G" "T" "A" "A" "C" "A" "T" "G" "C" "G" "A" "T" "C" "T" "C"
+[16093] "C" "T" "A" "A" "C" "G" "C" "C" "G" "T" "G" "T" "C" "G" "A" "C" "C" "A"
+[16111] "C" "T" "G" "A" "A" "T" "A" "A" "C" "T" "A" "C" "T" "A" "T" "T" "C" "A"
+[16129] "T" "C" "C" "T" "T" "C" "T" "G" "C" "T" "G" "T" "G" "T" "T" "T" "A" "A"
+[16147] "C" "A" "G" "A" "G" "T" "C" "A" "G" "G" "A" "T" "G" "C" "T" "C" "A" "T"
+[16165] "T" "C" "G" "G" "T" "A" "T" "T" "C" "A" "T" "T" "A" "T" "T" "C" "A" "C"
+[16183] "G" "C" "A" "C" "C" "G" "T" "A" "G" "A" "C" "C" "T" "T" "A" "C" "T" "G"
+[16201] "A" "C" "C" "C" "G" "T" "C" "A" "T" "G" "C" "A" "A" "G" "C" "T" "T" "G"
+[16219] "G" "A" "C" "C" "T" "C" "T" "C" "T" "C" "C" "A" "C" "T" "G" "G" "A" "C"
+[16237] "T" "A" "G" "G" "A" "A" "A" "G" "A" "C" "A" "G" "T" "C" "T" "C" "C" "G"
+[16255] "C" "T" "C" "T" "G" "C" "G" "A" "T" "C" "A" "T" "C" "A" "A" "A" "C" "C"
+[16273] "T" "C" "C" "T" "G" "C" "C" "C" "T" "C" "C" "A" "C" "G" "G" "A" "G" "T"
+[16291] "C" "G" "A" "G" "T" "T" "C" "T" "G" "T" "T" "C" "T" "T" "G" "T" "C" "A"
+[16309] "G" "A" "C" "G" "G" "A" "T" "G" "A" "A" "A" "A" "G" "G" "C" "G" "T" "T"
+[16327] "T" "T" "A" "G" "A" "C" "T" "C" "T" "T" "C" "C" "C" "C" "A" "G" "C" "A"
+[16345] "A" "A" "C" "A" "T" "C" "G" "T" "A" "A" "G" "G" "A" "C" "A" "G" "T" "A"
+[16363] "C" "C" "T" "G" "G" "C" "G" "C" "C" "T" "G" "T" "A" "A" "C" "T" "A" "G"
+[16381] "G" "A" "T" "T" "G" "G" "A" "A" "C" "T" "C" "A" "A" "G" "C" "T" "C" "T"
+[16399] "A" "A" "G" "C" "C" "T" "T" "T" "T" "A" "G" "C" "C" "T" "T" "T" "T" "A"
+[16417] "A" "C" "T" "C" "A" "A" "C" "G" "T" "A" "A" "C" "C" "A" "G" "C" "T" "T"
+[16435] "G" "A" "G" "C" "T" "C" "C" "T" "T" "G" "A" "G" "A" "A" "T" "G" "G" "A"
+[16453] "G" "C" "A" "C" "G" "A" "C" "C" "G" "A" "A" "G" "A" "T" "C" "G" "C" "A"
+[16471] "T" "G" "A" "T" "T" "A" "C" "C" "G" "C" "C" "C" "A" "G" "T" "T" "T" "T"
+[16489] "A" "C" "C" "T" "A" "G" "A" "A" "A" "T" "C" "A" "A" "G" "G" "G" "G" "G"
+[16507] "T" "T" "G" "T" "C" "C" "A" "T" "G" "C" "C" "C" "C" "T" "C" "C" "G" "G"
+[16525] "C" "T" "G" "C" "C" "A" "T" "T" "G" "C" "T" "A" "T" "C" "T" "T" "T" "G"
+[16543] "T" "A" "G" "G" "C" "C" "C" "A" "T" "A" "A" "T" "T" "T" "A" "G" "T" "T"
+[16561] "T" "A" "G" "G" "G" "T" "C" "A" "C" "C" "G" "C" "G" "G" "C" "G" "G" "A"
+[16579] "C" "T" "T" "G" "C" "G" "T" "G" "A" "G" "T" "C" "C" "A" "A" "G" "G" "T"
+[16597] "T" "G" "G" "A" "A" "A" "G" "T" "C" "T" "C" "C" "T" "C" "G" "G" "C" "T"
+[16615] "T" "A" "C" "A" "A" "C" "C" "C" "A" "G" "A" "G" "G" "A" "C" "T" "C" "G"
+[16633] "T" "A" "T" "C" "T" "T" "A" "G" "A" "G" "C" "A" "A" "A" "C" "C" "T" "T"
+[16651] "G" "G" "A" "A" "T" "T" "C" "G" "T" "T" "C" "T" "T" "T" "A" "G" "T" "C"
+[16669] "G" "G" "T" "G" "G" "A" "C" "T" "T" "G" "G" "G" "G" "G" "G" "C" "C" "C"
+[16687] "T" "G" "T" "G" "G" "G" "A" "G" "T" "C" "A" "A" "A" "A" "T" "T" "G" "T"
+[16705] "G" "C" "G" "T" "A" "G" "T" "A" "G" "G" "T" "A" "A" "T" "T" "T" "A" "T"
+[16723] "A" "T" "A" "A" "C" "C" "A" "A" "A" "G" "G" "T" "G" "C" "T" "C" "G" "G"
+[16741] "G" "A" "A" "C" "T" "G" "G" "A" "T" "C" "C" "T" "G" "G" "C" "G" "T" "C"
+[16759] "C" "A" "G" "C" "C" "A" "C" "G" "C" "G" "A" "G" "A" "C" "T" "C" "A" "C"
+[16777] "T" "A" "G" "G" "C" "A" "C" "A" "A" "T" "A" "G" "G" "T" "A" "T" "G" "T"
+[16795] "C" "C" "G" "C" "C" "T" "A" "T" "T" "T" "C" "C" "G" "C" "T" "C" "C" "G"
+[16813] "A" "A" "T" "C" "G" "T" "T" "C" "C" "G" "C" "A" "A" "A" "G" "A" "A" "A"
+[16831] "C" "T" "C" "G" "A" "C" "C" "G" "A" "G" "C" "C" "G" "G" "A" "T" "A" "G"
+[16849] "T" "A" "G" "C" "T" "C" "A" "T" "T" "G" "T" "T" "T" "A" "A" "A" "G" "C"
+[16867] "G" "A" "T" "T" "G" "T" "T" "C" "A" "C" "C" "A" "T" "G" "T" "T" "A" "G"
+[16885] "A" "A" "C" "T" "G" "G" "T" "C" "G" "A" "G" "C" "A" "G" "C" "A" "A" "C"
+[16903] "A" "G" "A" "A" "T" "C" "G" "C" "T" "G" "C" "A" "T" "G" "A" "C" "A" "G"
+[16921] "A" "T" "T" "A" "A" "T" "C" "A" "A" "C" "G" "T" "C" "A" "G" "C" "A" "C"
+[16939] "T" "T" "G" "A" "T" "C" "G" "C" "A" "C" "T" "C" "C" "C" "C" "T" "T" "T"
+[16957] "G" "C" "A" "C" "C" "A" "T" "T" "G" "G" "T" "G" "A" "C" "A" "C" "C" "G"
+[16975] "C" "C" "T" "G" "G" "C" "G" "A" "A" "A" "C" "C" "A" "G" "C" "T" "A" "A"
+[16993] "A" "G" "C" "C" "T" "A" "A" "C" "C" "C" "C" "T" "G" "C" "A" "T" "G" "G"
+[17011] "T" "A" "G" "T" "T" "G" "C" "G" "T" "C" "C" "A" "G" "C" "A" "T" "A" "T"
+[17029] "A" "A" "A" "T" "C" "C" "C" "A" "G" "T" "A" "G" "G" "C" "G" "G" "T" "T"
+[17047] "G" "C" "T" "A" "C" "T" "G" "T" "A" "G" "G" "A" "C" "G" "T" "G" "A" "G"
+[17065] "C" "G" "C" "C" "A" "C" "C" "A" "G" "T" "T" "A" "C" "G" "C" "A" "C" "C"
+[17083] "G" "T" "A" "A" "G" "T" "G" "T" "G" "A" "C" "C" "G" "C" "G" "G" "A" "G"
+[17101] "A" "G" "T" "A" "A" "C" "C" "G" "T" "A" "T" "C" "C" "G" "T" "T" "C" "C"
+[17119] "C" "T" "C" "C" "T" "A" "A" "T" "G" "C" "A" "C" "C" "G" "G" "A" "G" "A"
+[17137] "G" "C" "G" "A" "T" "G" "C" "A" "C" "C" "G" "C" "T" "T" "A" "C" "T" "T"
+[17155] "T" "A" "T" "G" "A" "C" "A" "A" "C" "G" "C" "C" "C" "A" "A" "A" "G" "T"
+[17173] "A" "G" "T" "C" "T" "C" "C" "A" "T" "T" "C" "C" "T" "A" "A" "A" "T" "G"
+[17191] "G" "C" "T" "C" "T" "T" "G" "G" "T" "A" "T" "C" "A" "A" "A" "C" "C" "G"
+[17209] "C" "C" "T" "T" "A" "A" "T" "C" "G" "A" "A" "G" "A" "T" "G" "C" "G" "T"
+[17227] "C" "T" "G" "G" "G" "G" "T" "G" "G" "G" "C" "T" "A" "G" "G" "T" "A" "A"
+[17245] "T" "C" "C" "T" "A" "G" "C" "C" "C" "G" "A" "G" "C" "C" "A" "T" "C" "G"
+[17263] "G" "A" "T" "A" "A" "A" "C" "A" "T" "G" "G" "G" "T" "A" "A" "G" "A" "T"
+[17281] "A" "A" "T" "A" "G" "C" "A" "T" "A" "G" "G" "C" "C" "A" "T" "G" "C" "C"
+[17299] "T" "T" "C" "T" "A" "T" "C" "T" "T" "C" "C" "A" "C" "T" "G" "A" "G" "G"
+[17317] "C" "C" "C" "G" "C" "T" "C" "A" "T" "T" "T" "T" "T" "C" "C" "T" "G" "G"
+[17335] "A" "G" "C" "T" "A" "G" "C" "T" "T" "T" "A" "T" "C" "A" "C" "A" "A" "T"
+[17353] "A" "C" "T" "G" "G" "A" "A" "T" "T" "C" "C" "T" "G" "T" "T" "T" "G" "C"
+[17371] "G" "T" "C" "C" "A" "G" "G" "T" "A" "T" "A" "C" "C" "A" "T" "C" "T" "C"
+[17389] "G" "A" "C" "C" "C" "C" "C" "T" "A" "T" "G" "T" "A" "T" "T" "G" "G" "C"
+[17407] "A" "T" "C" "G" "A" "G" "T" "T" "T" "A" "C" "A" "G" "C" "G" "T" "A" "T"
+[17425] "C" "G" "C" "T" "G" "C" "C" "A" "A" "C" "G" "C" "A" "A" "G" "G" "C" "T"
+[17443] "T" "A" "T" "T" "G" "C" "G" "T" "T" "C" "C" "T" "G" "G" "A" "C" "A" "G"
+[17461] "C" "T" "T" "G" "G" "G" "G" "C" "G" "A" "A" "C" "G" "T" "T" "A" "A" "C"
+[17479] "A" "T" "G" "A" "G" "A" "G" "T" "C" "C" "C" "A" "A" "G" "A" "T" "C" "T"
+[17497] "T" "A" "T" "C" "A" "C" "C" "T" "G" "G" "C" "A" "G" "C" "G" "C" "G" "G"
+[17515] "G" "A" "G" "C" "T" "G" "G" "T" "A" "G" "A" "G" "C" "C" "T" "T" "C" "C"
+[17533] "T" "A" "A" "A" "C" "G" "C" "G" "C" "T" "C" "G" "C" "C" "A" "C" "T" "A"
+[17551] "A" "C" "A" "G" "G" "A" "A" "A" "C" "C" "C" "G" "T" "T" "T" "G" "A" "G"
+[17569] "G" "C" "T" "G" "G" "C" "T" "T" "G" "A" "T" "G" "T" "T" "G" "A" "G" "A"
+[17587] "A" "A" "G" "G" "C" "A" "T" "T" "C" "C" "T" "A" "A" "T" "A" "C" "A" "C"
+[17605] "G" "G" "C" "G" "G" "G" "T" "A" "A" "C" "G" "A" "A" "C" "C" "G" "C" "C"
+[17623] "C" "A" "A" "G" "T" "C" "A" "T" "T" "T" "A" "T" "C" "G" "C" "A" "C" "G"
+[17641] "C" "T" "C" "A" "T" "T" "C" "C" "T" "G" "T" "G" "C" "G" "T" "C" "T" "G"
+[17659] "A" "C" "G" "C" "T" "A" "G" "G" "C" "T" "G" "G" "C" "T" "T" "G" "G" "A"
+[17677] "G" "G" "G" "T" "G" "G" "C" "A" "T" "A" "A" "A" "C" "C" "A" "C" "T" "A"
+[17695] "C" "G" "A" "A" "A" "T" "A" "C" "C" "G" "A" "T" "A" "A" "G" "C" "G" "T"
+[17713] "T" "A" "C" "G" "A" "C" "T" "T" "C" "T" "C" "T" "T" "A" "T" "C" "C" "T"
+[17731] "G" "G" "C" "G" "G" "T" "G" "C" "C" "G" "G" "T" "A" "C" "G" "G" "A" "A"
+[17749] "C" "C" "A" "C" "C" "A" "T" "G" "C" "A" "C" "C" "A" "C" "A" "C" "C" "A"
+[17767] "C" "G" "C" "C" "T" "T" "T" "C" "T" "G" "A" "C" "C" "G" "C" "A" "T" "A"
+[17785] "C" "T" "C" "G" "G" "G" "C" "G" "T" "C" "T" "G" "T" "C" "C" "G" "C" "A"
+[17803] "C" "A" "G" "G" "A" "G" "G" "A" "T" "C" "G" "A" "A" "C" "A" "A" "A" "T"
+[17821] "C" "C" "A" "A" "A" "C" "G" "T" "G" "A" "C" "T" "A" "A" "A" "A" "G" "G"
+[17839] "C" "A" "T" "G" "A" "T" "C" "C" "T" "T" "G" "T" "G" "T" "G" "T" "T" "A"
+[17857] "G" "G" "T" "G" "T" "C" "G" "G" "T" "C" "A" "A" "C" "T" "G" "A" "G" "G"
+[17875] "A" "T" "T" "T" "G" "G" "T" "C" "T" "A" "C" "T" "G" "T" "C" "A" "G" "G"
+[17893] "G" "T" "A" "T" "T" "G" "C" "A" "G" "T" "T" "A" "G" "A" "C" "T" "T" "A"
+[17911] "A" "T" "G" "A" "G" "A" "C" "C" "C" "G" "T" "A" "A" "C" "C" "G" "A" "A"
+[17929] "T" "C" "A" "A" "A" "T" "C" "A" "C" "G" "G" "C" "C" "T" "C" "C" "C" "G"
+[17947] "G" "C" "T" "C" "A" "G" "G" "C" "G" "C" "G" "T" "G" "A" "C" "C" "A" "G"
+[17965] "C" "C" "C" "A" "G" "C" "G" "A" "G" "T" "A" "G" "C" "A" "G" "T" "A" "A"
+[17983] "T" "C" "C" "G" "A" "G" "A" "C" "T" "G" "G" "G" "T" "G" "C" "C" "A" "G"
+[18001] "C" "C" "C" "A" "C" "A" "G" "C" "T" "G" "T" "C" "A" "G" "G" "G" "C" "G"
+[18019] "G" "A" "G" "A" "C" "A" "G" "A" "G" "C" "C" "A" "T" "T" "G" "G" "T" "T"
+[18037] "A" "A" "C" "A" "G" "G" "T" "C" "G" "C" "T" "T" "C" "T" "T" "A" "G" "C"
+[18055] "T" "A" "A" "A" "G" "T" "G" "C" "A" "T" "T" "A" "C" "G" "G" "C" "C" "T"
+[18073] "T" "C" "T" "T" "C" "T" "G" "A" "C" "T" "T" "G" "A" "T" "T" "A" "G" "G"
+[18091] "C" "C" "G" "T" "C" "G" "A" "C" "C" "A" "T" "A" "T" "C" "G" "C" "T" "C"
+[18109] "C" "C" "C" "A" "T" "C" "T" "C" "A" "C" "G" "T" "A" "G" "G" "T" "T" "G"
+[18127] "T" "C" "A" "T" "T" "G" "G" "C" "A" "A" "A" "T" "T" "T" "A" "T" "A" "C"
+[18145] "A" "C" "G" "C" "C" "C" "C" "C" "T" "C" "G" "A" "T" "A" "G" "C" "G" "G"
+[18163] "T" "A" "T" "G" "C" "A" "C" "T" "G" "C" "T" "C" "A" "C" "T" "T" "A" "A"
+[18181] "T" "G" "A" "C" "A" "C" "A" "C" "A" "C" "T" "G" "A" "C" "G" "C" "G" "T"
+[18199] "A" "T" "G" "A" "A" "C" "T" "C" "G" "T" "C" "C" "G" "C" "C" "A" "C" "T"
+[18217] "G" "A" "T" "A" "T" "A" "A" "G" "G" "A" "A" "T" "T" "A" "T" "A" "T" "T"
+[18235] "G" "C" "G" "A" "T" "A" "C" "C" "A" "A" "T" "G" "G" "C" "T" "T" "C" "A"
+[18253] "A" "C" "T" "C" "T" "T" "T" "A" "T" "C" "G" "T" "A" "G" "G" "G" "A" "G"
+[18271] "T" "C" "A" "C" "G" "T" "G" "C" "G" "G" "G" "T" "T" "A" "T" "T" "A" "A"
+[18289] "A" "G" "A" "G" "A" "G" "A" "A" "T" "T" "C" "T" "G" "T" "A" "G" "T" "A"
+[18307] "T" "G" "A" "C" "G" "T" "T" "A" "A" "T" "G" "C" "T" "G" "C" "A" "A" "A"
+[18325] "G" "A" "T" "A" "G" "G" "C" "A" "T" "G" "G" "G" "A" "T" "A" "G" "C" "G"
+[18343] "C" "A" "T" "G" "A" "T" "T" "A" "A" "T" "G" "C" "C" "G" "G" "T" "A" "C"
+[18361] "A" "G" "A" "G" "A" "G" "T" "C" "C" "A" "C" "A" "C" "C" "G" "T" "G" "C"
+[18379] "G" "A" "T" "C" "A" "C" "A" "T" "G" "T" "A" "A" "G" "A" "C" "A" "A" "A"
+[18397] "T" "G" "G" "T" "A" "G" "G" "T" "G" "A" "C" "C" "A" "T" "G" "T" "T" "G"
+[18415] "G" "C" "T" "C" "T" "C" "A" "A" "G" "C" "C" "C" "T" "C" "G" "G" "A" "T"
+[18433] "A" "C" "G" "T" "C" "T" "C" "G" "A" "T" "G" "T" "A" "A" "T" "G" "C" "G"
+[18451] "G" "A" "T" "A" "G" "G" "A" "A" "G" "T" "A" "T" "A" "T" "C" "G" "T" "G"
+[18469] "A" "G" "A" "G" "A" "T" "G" "C" "A" "A" "C" "G" "G" "T" "G" "T" "G" "A"
+[18487] "A" "A" "A" "A" "C" "G" "C" "G" "G" "G" "T" "T" "T" "C" "T" "G" "C" "C"
+[18505] "C" "A" "A" "A" "C" "C" "C" "A" "T" "A" "G" "G" "T" "C" "G" "A" "T" "A"
+[18523] "C" "A" "C" "C" "T" "T" "T" "T" "T" "C" "C" "C" "A" "G" "C" "T" "C" "C"
+[18541] "G" "T" "C" "G" "G" "C" "C" "G" "G" "T" "G" "C" "G" "C" "G" "T" "A" "T"
+[18559] "A" "A" "A" "T" "T" "G" "A" "G" "C" "A" "A" "A" "T" "G" "A" "A" "C" "G"
+[18577] "G" "G" "G" "T" "T" "T" "A" "G" "C" "A" "T" "T" "C" "G" "T" "C" "A" "A"
+[18595] "C" "A" "T" "C" "A" "C" "G" "G" "T" "C" "C" "G" "C" "G" "A" "G" "G" "C"
+[18613] "G" "G" "T" "C" "T" "C" "T" "T" "C" "T" "G" "G" "A" "A" "G" "T" "T" "G"
+[18631] "T" "A" "C" "T" "A" "T" "A" "A" "T" "T" "T" "T" "G" "C" "G" "G" "A" "A"
+[18649] "C" "G" "T" "G" "A" "C" "A" "T" "T" "T" "T" "T" "G" "A" "T" "T" "A" "G"
+[18667] "C" "C" "C" "G" "C" "T" "C" "T" "G" "A" "A" "A" "G" "C" "T" "A" "G" "C"
+[18685] "T" "A" "C" "A" "G" "A" "T" "C" "A" "A" "C" "T" "T" "C" "A" "A" "T" "G"
+[18703] "C" "A" "G" "C" "A" "T" "C" "A" "C" "G" "C" "T" "C" "T" "A" "A" "C" "T"
+[18721] "A" "A" "G" "C" "G" "A" "G" "G" "C" "G" "T" "G" "T" "C" "C" "A" "G" "A"
+[18739] "A" "T" "C" "T" "G" "A" "G" "G" "A" "G" "T" "T" "G" "T" "C" "G" "A" "A"
+[18757] "A" "T" "T" "G" "T" "G" "A" "C" "G" "T" "C" "C" "A" "G" "G" "G" "C" "C"
+[18775] "G" "T" "T" "C" "A" "A" "C" "C" "C" "A" "T" "T" "G" "C" "C" "A" "C" "T"
+[18793] "A" "G" "A" "A" "A" "A" "A" "T" "G" "G" "G" "A" "G" "A" "A" "T" "A" "C"
+[18811] "G" "C" "C" "A" "A" "A" "G" "A" "T" "T" "C" "A" "C" "C" "G" "C" "C" "G"
+[18829] "A" "T" "T" "T" "C" "A" "G" "T" "A" "T" "A" "G" "C" "G" "A" "A" "G" "C"
+[18847] "A" "T" "T" "A" "T" "C" "C" "A" "T" "G" "C" "A" "A" "G" "G" "G" "G" "C"
+[18865] "G" "G" "G" "G" "T" "C" "G" "T" "A" "T" "A" "A" "G" "T" "C" "C" "A" "C"
+[18883] "C" "G" "C" "G" "G" "G" "C" "C" "T" "C" "G" "G" "T" "G" "A" "C" "A" "A"
+[18901] "A" "T" "C" "G" "A" "T" "G" "T" "G" "G" "C" "T" "G" "T" "A" "C" "T" "G"
+[18919] "G" "C" "A" "C" "G" "T" "C" "A" "T" "G" "T" "G" "T" "G" "T" "C" "C" "C"
+[18937] "C" "A" "A" "A" "C" "G" "A" "T" "T" "C" "G" "G" "A" "C" "T" "C" "G" "T"
+[18955] "T" "C" "G" "T" "C" "A" "G" "A" "T" "A" "T" "G" "T" "G" "T" "C" "G" "T"
+[18973] "C" "G" "T" "G" "C" "T" "A" "T" "A" "C" "G" "C" "A" "T" "T" "T" "C" "C"
+[18991] "T" "G" "A" "T" "G" "T" "T" "C" "A" "A" "T" "C" "A" "A" "A" "A" "A" "G"
+[19009] "C" "C" "G" "T" "G" "G" "A" "A" "G" "A" "T" "T" "G" "A" "G" "C" "G" "C"
+[19027] "C" "T" "C" "C" "G" "A" "G" "T" "G" "C" "G" "T" "C" "C" "C" "A" "C" "G"
+[19045] "C" "G" "T" "C" "G" "G" "A" "A" "G" "A" "C" "C" "G" "T" "C" "G" "C" "G"
+[19063] "G" "C" "C" "C" "G" "A" "G" "A" "T" "C" "G" "C" "T" "G" "G" "T" "T" "G"
+[19081] "A" "A" "A" "G" "C" "T" "G" "G" "C" "C" "T" "G" "G" "T" "A" "A" "T" "T"
+[19099] "C" "G" "C" "T" "C" "C" "C" "A" "T" "T" "A" "G" "T" "T" "C" "A" "G" "T"
+[19117] "A" "C" "T" "A" "T" "G" "G" "G" "G" "G" "T" "A" "A" "A" "T" "G" "G" "C"
+[19135] "T" "C" "T" "T" "C" "T" "T" "G" "T" "C" "C" "G" "A" "C" "G" "A" "C" "A"
+[19153] "T" "C" "T" "G" "C" "A" "A" "T" "C" "T" "T" "C" "C" "G" "C" "A" "T" "G"
+[19171] "T" "T" "C" "T" "C" "T" "G" "G" "T" "C" "T" "C" "C" "T" "G" "A" "A" "A"
+[19189] "G" "G" "G" "T" "G" "C" "G" "A" "G" "C" "A" "T" "C" "A" "A" "C" "T" "A"
+[19207] "G" "A" "T" "C" "C" "T" "A" "C" "T" "T" "T" "G" "G" "T" "A" "G" "T" "A"
+[19225] "G" "T" "A" "A" "G" "T" "A" "A" "G" "A" "A" "T" "A" "A" "T" "A" "G" "T"
+[19243] "T" "A" "A" "A" "G" "C" "A" "G" "C" "T" "A" "G" "T" "A" "T" "C" "G" "T"
+[19261] "T" "C" "C" "T" "A" "G" "G" "C" "A" "A" "G" "A" "T" "T" "C" "A" "A" "A"
+[19279] "C" "C" "A" "G" "A" "T" "C" "C" "T" "G" "G" "A" "A" "G" "T" "T" "G" "C"
+[19297] "A" "C" "G" "C" "G" "T" "C" "T" "A" "G" "T" "A" "T" "C" "C" "A" "T" "A"
+[19315] "T" "T" "C" "C" "A" "A" "T" "T" "G" "A" "T" "C" "G" "A" "C" "C" "A" "T"
+[19333] "T" "C" "C" "C" "C" "G" "T" "T" "G" "G" "A" "G" "T" "C" "A" "G" "T" "A"
+[19351] "T" "A" "A" "T" "A" "T" "T" "T" "G" "A" "G" "G" "G" "C" "A" "A" "A" "A"
+[19369] "C" "C" "C" "T" "C" "A" "T" "T" "T" "C" "C" "T" "G" "C" "T" "A" "G" "C"
+[19387] "T" "G" "T" "T" "T" "G" "G" "A" "C" "T" "C" "C" "A" "C" "T" "T" "A" "C"
+[19405] "A" "A" "A" "T" "A" "G" "C" "G" "A" "C" "A" "C" "C" "G" "C" "A" "G" "G"
+[19423] "G" "T" "A" "C" "G" "A" "A" "A" "T" "A" "G" "T" "C" "G" "A" "G" "A" "C"
+[19441] "G" "G" "C" "A" "G" "A" "G" "G" "T" "C" "T" "G" "C" "T" "C" "C" "A" "G"
+[19459] "C" "A" "T" "T" "T" "C" "C" "T" "G" "C" "A" "C" "T" "C" "G" "C" "C" "A"
+[19477] "G" "T" "G" "C" "T" "A" "G" "A" "G" "C" "A" "T" "A" "T" "G" "A" "T" "T"
+[19495] "A" "A" "G" "C" "C" "G" "T" "C" "C" "G" "C" "A" "C" "T" "T" "T" "C" "T"
+[19513] "C" "T" "T" "A" "C" "G" "T" "T" "G" "G" "C" "C" "C" "A" "G" "A" "G" "C"
+[19531] "C" "C" "G" "T" "C" "C" "G" "C" "G" "T" "A" "C" "G" "A" "G" "T" "G" "C"
+[19549] "A" "G" "C" "T" "C" "C" "T" "A" "T" "A" "T" "T" "T" "A" "G" "A" "G" "C"
+[19567] "T" "A" "A" "C" "A" "A" "A" "A" "T" "T" "A" "A" "A" "T" "G" "T" "T" "C"
+[19585] "A" "A" "A" "T" "T" "A" "T" "A" "C" "G" "G" "C" "G" "G" "T" "T" "G" "C"
+[19603] "T" "T" "G" "T" "G" "C" "C" "C" "T" "A" "A" "T" "C" "A" "A" "T" "A" "T"
+[19621] "T" "C" "T" "G" "G" "A" "C" "G" "A" "A" "C" "C" "A" "T" "G" "A" "T" "A"
+[19639] "T" "A" "T" "C" "G" "T" "C" "A" "G" "C" "T" "T" "A" "G" "T" "T" "A" "T"
+[19657] "T" "G" "T" "A" "G" "C" "C" "A" "C" "C" "G" "T" "A" "T" "T" "T" "T" "A"
+[19675] "A" "A" "T" "G" "C" "C" "C" "C" "C" "A" "A" "T" "C" "G" "G" "T" "T" "A"
+[19693] "A" "C" "G" "C" "T" "C" "A" "T" "G" "C" "G" "T" "A" "C" "A" "A" "A" "T"
+[19711] "C" "A" "A" "A" "C" "C" "G" "T" "C" "C" "G" "C" "A" "A" "C" "C" "A" "C"
+[19729] "C" "G" "A" "T" "A" "T" "T" "T" "T" "G" "G" "T" "T" "A" "C" "C" "G" "T"
+[19747] "C" "A" "T" "A" "T" "G" "C" "G" "A" "G" "G" "A" "G" "T" "C" "G" "T" "A"
+[19765] "T" "A" "C" "C" "T" "G" "G" "T" "C" "T" "T" "T" "A" "T" "T" "T" "A" "G"
+[19783] "T" "T" "A" "C" "A" "T" "C" "G" "C" "C" "A" "C" "C" "G" "C" "T" "G" "C"
+[19801] "A" "G" "T" "T" "C" "C" "C" "C" "G" "C" "T" "C" "G" "T" "G" "A" "C" "T"
+[19819] "A" "G" "T" "T" "C" "T" "A" "C" "T" "G" "C" "T" "G" "A" "T" "C" "C" "A"
+[19837] "C" "C" "A" "A" "T" "C" "A" "T" "C" "G" "C" "G" "T" "T" "G" "A" "T" "G"
+[19855] "T" "T" "C" "G" "G" "A" "A" "T" "A" "G" "G" "A" "G" "T" "C" "A" "A" "C"
+[19873] "G" "C" "C" "G" "G" "A" "T" "T" "A" "C" "T" "T" "G" "C" "G" "A" "G" "G"
+[19891] "T" "G" "C" "C" "A" "C" "C" "C" "G" "C" "C" "G" "G" "A" "G" "A" "C" "A"
+[19909] "A" "C" "G" "C" "T" "T" "C" "T" "A" "T" "T" "T"</code></pre>
+</div>
+</div>
+<p>This is our working “snipet” of code that does what we want so lets make it a function</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>generate_dna <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seqlength =</span> <span class="dv">25</span>) {</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"T"</span>,<span class="st">"G"</span>,<span class="st">"C"</span>), <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">size=</span>seqlength)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>(<span class="dv">60</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code> [1] "C" "C" "C" "C" "C" "A" "C" "T" "G" "T" "G" "T" "T" "G" "C" "G" "T" "G" "C"
+[20] "T" "A" "T" "T" "C" "T" "T" "T" "G" "C" "T" "C" "G" "C" "G" "C" "G" "G" "G"
+[39] "C" "T" "A" "T" "A" "T" "G" "A" "C" "G" "T" "C" "T" "T" "C" "C" "C" "C" "A"
+[58] "G" "T" "A"</code></pre>
+</div>
+</div>
+<section id="optional-format-switch" class="level3">
+<h3 class="anchored" data-anchor-id="optional-format-switch">Optional format switch</h3>
+<p>At the minute our lovely function retures sequences like “G” “C” “T” “A” “T” “T” “G” “T” “C” “A” “T” “T” “A” “A” “G” “C” “A” “G” “G” “A” i.e a multi element character vector with one nucleotide per element of the vector.</p>
+<p>We may want it to look like GCTATTGTCATTAAGCAGGA whcih will likely be more useful.</p>
+<p>A base R function that might help us here is <code>paste()</code></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="st">"paste"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>d</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"G"</span>, <span class="st">"T"</span>), <span class="at">collapse =</span> <span class="st">""</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "AGT"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>generate_dna <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seqlength =</span> <span class="dv">25</span>) {</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"T"</span>,<span class="st">"G"</span>,<span class="st">"C"</span>), <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">size=</span>seqlength)</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>(<span class="dv">900</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  [1] "T" "T" "A" "T" "A" "G" "A" "T" "G" "A" "T" "G" "T" "G" "C" "T" "G" "C"
+ [19] "T" "T" "A" "A" "T" "T" "T" "T" "C" "A" "A" "A" "A" "G" "T" "G" "T" "A"
+ [37] "T" "A" "G" "G" "G" "A" "A" "T" "T" "G" "C" "A" "A" "A" "A" "C" "C" "C"
+ [55] "T" "G" "A" "C" "C" "C" "T" "G" "G" "T" "T" "C" "G" "A" "A" "G" "T" "A"
+ [73] "A" "C" "G" "G" "T" "A" "T" "G" "T" "T" "C" "C" "C" "T" "G" "C" "T" "T"
+ [91] "C" "C" "C" "T" "G" "T" "C" "C" "A" "A" "G" "T" "T" "G" "T" "G" "G" "T"
+[109] "T" "C" "A" "G" "G" "A" "C" "G" "T" "G" "A" "C" "A" "C" "C" "T" "A" "T"
+[127] "A" "A" "A" "G" "T" "T" "C" "A" "G" "C" "G" "C" "A" "T" "G" "C" "T" "C"
+[145] "C" "C" "G" "A" "A" "C" "C" "C" "A" "T" "T" "T" "C" "A" "A" "T" "C" "T"
+[163] "A" "G" "G" "T" "A" "T" "C" "T" "G" "T" "C" "C" "T" "G" "G" "T" "A" "G"
+[181] "T" "T" "C" "A" "A" "A" "A" "C" "A" "C" "C" "C" "A" "A" "G" "T" "A" "T"
+[199] "G" "A" "T" "A" "G" "G" "G" "T" "G" "T" "G" "A" "T" "T" "G" "A" "G" "T"
+[217] "T" "G" "A" "G" "G" "T" "T" "T" "G" "G" "C" "T" "C" "G" "A" "T" "C" "A"
+[235] "G" "T" "C" "G" "A" "T" "T" "T" "G" "A" "A" "G" "A" "A" "G" "T" "C" "G"
+[253] "C" "T" "A" "T" "G" "G" "T" "A" "C" "G" "C" "G" "C" "T" "C" "C" "T" "C"
+[271] "G" "T" "A" "A" "C" "G" "T" "G" "A" "G" "C" "A" "A" "C" "C" "C" "G" "C"
+[289] "T" "T" "A" "A" "G" "G" "C" "G" "T" "A" "T" "T" "A" "C" "A" "T" "T" "G"
+[307] "C" "G" "G" "C" "G" "A" "G" "A" "T" "A" "A" "C" "C" "T" "G" "C" "C" "C"
+[325] "C" "G" "T" "G" "T" "A" "T" "C" "A" "G" "C" "G" "T" "T" "G" "C" "T" "T"
+[343] "C" "A" "G" "T" "A" "A" "C" "A" "G" "G" "T" "G" "T" "A" "G" "T" "A" "C"
+[361] "G" "C" "A" "T" "A" "T" "T" "G" "T" "G" "A" "A" "G" "A" "G" "A" "G" "C"
+[379] "A" "A" "C" "C" "C" "G" "G" "G" "A" "G" "A" "G" "C" "G" "A" "T" "A" "G"
+[397] "G" "C" "T" "A" "A" "C" "A" "A" "G" "G" "T" "A" "G" "T" "G" "G" "G" "C"
+[415] "A" "C" "A" "G" "A" "A" "A" "G" "A" "C" "G" "A" "T" "G" "G" "A" "C" "T"
+[433] "A" "G" "A" "T" "T" "C" "A" "C" "G" "C" "G" "T" "C" "A" "G" "C" "C" "T"
+[451] "C" "A" "A" "G" "A" "C" "C" "G" "C" "G" "T" "G" "C" "G" "T" "G" "A" "G"
+[469] "A" "C" "T" "T" "G" "G" "T" "C" "T" "A" "T" "T" "A" "A" "G" "T" "A" "C"
+[487] "C" "G" "T" "A" "A" "G" "A" "C" "G" "A" "T" "T" "A" "T" "G" "T" "A" "G"
+[505] "C" "T" "A" "A" "A" "G" "A" "A" "G" "T" "G" "A" "C" "T" "A" "A" "A" "T"
+[523] "T" "A" "A" "C" "A" "C" "C" "T" "T" "G" "A" "T" "G" "A" "G" "C" "A" "T"
+[541] "C" "G" "G" "T" "G" "A" "C" "C" "G" "A" "A" "T" "A" "G" "G" "C" "T" "T"
+[559] "A" "C" "C" "G" "T" "T" "T" "C" "C" "A" "T" "C" "T" "G" "A" "C" "G" "T"
+[577] "G" "G" "A" "C" "C" "G" "T" "T" "A" "T" "T" "T" "C" "G" "A" "G" "G" "G"
+[595] "C" "T" "T" "G" "G" "T" "A" "A" "A" "G" "C" "G" "C" "G" "C" "A" "T" "G"
+[613] "A" "T" "A" "G" "C" "G" "T" "A" "A" "G" "T" "G" "A" "C" "G" "G" "G" "C"
+[631] "T" "C" "G" "A" "T" "A" "A" "C" "G" "C" "T" "C" "T" "A" "G" "A" "A" "T"
+[649] "T" "G" "T" "C" "T" "G" "G" "C" "A" "C" "C" "A" "C" "C" "G" "T" "T" "C"
+[667] "T" "C" "C" "G" "A" "G" "G" "C" "T" "A" "A" "T" "T" "A" "T" "C" "G" "A"
+[685] "T" "C" "T" "G" "C" "G" "T" "A" "G" "C" "A" "A" "G" "T" "T" "C" "G" "T"
+[703] "T" "T" "A" "C" "A" "T" "G" "C" "T" "T" "C" "G" "T" "A" "G" "C" "A" "T"
+[721] "T" "C" "G" "G" "T" "G" "T" "A" "G" "G" "A" "A" "T" "C" "T" "T" "C" "T"
+[739] "A" "A" "C" "A" "G" "A" "G" "A" "A" "C" "C" "C" "A" "T" "T" "G" "C" "A"
+[757] "C" "G" "A" "C" "C" "C" "T" "T" "T" "G" "G" "T" "G" "A" "G" "C" "A" "G"
+[775] "A" "A" "A" "A" "C" "T" "C" "A" "G" "T" "G" "G" "T" "C" "G" "T" "A" "C"
+[793] "C" "G" "G" "A" "G" "T" "G" "A" "A" "T" "C" "T" "T" "A" "G" "C" "C" "T"
+[811] "A" "A" "T" "A" "C" "T" "C" "A" "C" "T" "T" "G" "G" "T" "G" "C" "C" "G"
+[829] "A" "C" "T" "A" "T" "C" "G" "C" "C" "G" "T" "A" "G" "A" "G" "A" "G" "G"
+[847] "C" "A" "A" "T" "T" "T" "G" "T" "T" "A" "A" "C" "C" "G" "C" "C" "C" "T"
+[865] "G" "G" "C" "T" "G" "G" "A" "G" "T" "A" "A" "C" "A" "C" "A" "G" "A" "G"
+[883] "C" "A" "G" "T" "C" "A" "A" "T" "G" "A" "T" "G" "G" "A" "G" "G" "G" "T"</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">paste</span>(<span class="fu">generate_dna</span>(<span class="dv">900</span>), <span class="at">collapse =</span> <span class="st">""</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "TCGGATCCTATGCAGTCTTTATGTGCTGAATACCCAGGTTTAATTATAGGTAATCTACTTCTTATATCGGACGAAACGCAAGCGCACTAAGCCGAAAAATTTCGGTAATGGGCCTGTCCGATCTAGCGTGGTGACCCCCTTGGTGGTTCGCAAGATGTTTTTTAACAGATCCTGATGTTGCTTATCCCCATGCCATCGACTTCTTTGTGATTCCCTATGGGTAATAATCGAGCCTGACAAGCCCGCAGTGGAGGGAAGATTCCTTTGCGAATACATACAGGTCATCATAGGTAGGAAATTGAGTGCACAGTTCTTTGTTGGGGGATCCCCGTGTAACTGACAAAGGTGTAACGCATGGGCTCCCCCACGTGGGAGCCAGACGCTGACGATCATTGACAGGTTGATAGGATAGACCGATAGAAGCTGAATTGGCGGCGATTTTGCTGTTCAAGTGATTACGTGTGGCCTGATCTCCGCGTAGGCAGGCCTATTACCCCATCCATTGTGAGGCCTTAAGAGCTACAATCTTACTACCCTGAGAAGGAAGGAATCTCTACTTCGCTTTCTTATTAAGTGCCACGCCGTAAGACCGACCGTTTCACGTAATAAACATCCAACGTATCGACTAGGTCAAACAATAGTCACGAGCTCGATACACAGTTCCAGTTGTTATTTGGGACCGCGGCCGGTCGGGGATCCAGCAAACCCGCGGCTAGGTTTGCGTATAACTCGTAGCCCGAGAGCAGAAAGAAAAGATCGGTCCAGCGCTCACGCTTATGCACGCCCCGCGATCTGGCAGATCACCAGCTGTTCGTATGTGTTTAATGCAGAATCACACATATGGCAGTGGTTTGAATGGAAGTTGGCTCTGGTAGTTAGCGAAAGTGGCTTAGGGAGGCG"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>generate_dna <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seqlength =</span> <span class="dv">25</span>) {</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"T"</span>,<span class="st">"G"</span>,<span class="st">"C"</span>), <span class="at">size=</span>seqlength, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste</span>(n, <span class="at">collapse=</span><span class="st">""</span>)</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">generate_dna</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "TCTAAGAGTGACAGCGGGACCCAAA"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>generate_dna <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seqlength =</span> <span class="dv">25</span>, <span class="at">fasta=</span><span class="cn">TRUE</span>) {</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"T"</span>,<span class="st">"G"</span>,<span class="st">"C"</span>), <span class="at">size=</span>seqlength, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">"Hello..."</span>)</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(fasta){</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(<span class="st">"... is it me your looking for..."</span>)</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>    n <span class="ot">&lt;-</span> <span class="fu">paste</span>(n, <span class="at">collapse=</span><span class="st">""</span>)</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(n)</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_dna</span>(<span class="dv">6</span>, <span class="at">fasta=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello...... is it me your looking for...</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_dna</span>(<span class="dv">6</span>, <span class="at">fasta=</span><span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Hello...... is it me your looking for...</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(x)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "TCTCCG"</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>generate_dna <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seqlength =</span> <span class="dv">25</span>, <span class="at">fasta=</span><span class="cn">TRUE</span>) {</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>,<span class="st">"T"</span>,<span class="st">"G"</span>,<span class="st">"C"</span>), <span class="at">size=</span>seqlength, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(fasta){</span>
+<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>    id <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"&gt;len"</span>, seqlength, <span class="at">sep=</span><span class="st">""</span>)</span>
+<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>    n <span class="ot">&lt;-</span> <span class="fu">paste</span>(n, <span class="at">collapse=</span><span class="st">""</span>)</span>
+<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(id,n,<span class="at">sep=</span><span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(n)</span>
+<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_dna</span>(<span class="dv">7</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len7
+GGCAAGT</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q. Write a function called ‘generate_protein()’ that makes random peptide sequences of a user specified lenght in FASTA format?</p>
+</blockquote>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>amino_acids <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"R"</span>, <span class="st">"N"</span>, <span class="st">"D"</span>, <span class="st">"C"</span>, <span class="st">"E"</span>, <span class="st">"Q"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>, <span class="st">"I"</span>, <span class="st">"L"</span>, <span class="st">"K"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>, <span class="st">"P"</span>, <span class="st">"S"</span>, <span class="st">"T"</span>, <span class="st">"W"</span>, <span class="st">"Y"</span>, <span class="st">"V"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>generate_protein <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">seqlength =</span> <span class="dv">25</span>, <span class="at">fasta=</span><span class="cn">TRUE</span>) {</span>
+<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>  aa <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"R"</span>, <span class="st">"N"</span>, <span class="st">"D"</span>, <span class="st">"C"</span>, <span class="st">"E"</span>, <span class="st">"Q"</span>, <span class="st">"G"</span>, <span class="st">"H"</span>, <span class="st">"I"</span>, <span class="st">"L"</span>, <span class="st">"K"</span>, <span class="st">"M"</span>, <span class="st">"F"</span>, <span class="st">"P"</span>, <span class="st">"S"</span>, <span class="st">"T"</span>, <span class="st">"W"</span>, <span class="st">"Y"</span>, <span class="st">"V"</span>), <span class="at">size=</span>seqlength, <span class="at">replace =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(fasta){</span>
+<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>    id <span class="ot">&lt;-</span> <span class="fu">paste</span>(<span class="st">"&gt;len"</span>, seqlength, <span class="at">sep=</span><span class="st">""</span>)</span>
+<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a>    aa <span class="ot">&lt;-</span> <span class="fu">paste</span>(aa, <span class="at">collapse=</span><span class="st">""</span>)</span>
+<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">cat</span>(id,aa,<span class="at">sep=</span><span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(aa)</span>
+<span id="cb45-12"><a href="#cb45-12" aria-hidden="true" tabindex="-1"></a>  }</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">20</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len20
+PESVYSRAIQHMPQQYSQFK</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>x</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "PESVYSRAIQHMPQQYSQFK"</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q. Use our new “generate_protein” function to make a serioes of random proitein sequences ranging from 6 to 13 amino acids in lenght</p>
+</blockquote>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">6</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len6
+VDFVWN</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">7</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len7
+YGVFHLP</code></pre>
+</div>
+<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">generate_protein</span>(<span class="dv">8</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len8
+CPASPKEN</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">6</span><span class="sc">:</span><span class="dv">13</span>) {</span>
+<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  x <span class="sc">&lt;</span><span class="fu">generate_protein</span>(i)</span>
+<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len6
+TISTKG
+&gt;len7
+CIPERSL
+&gt;len8
+QPIFRKDY
+&gt;len9
+IQTGEPHYH
+&gt;len10
+HHQPHCVPIH
+&gt;len11
+TDFHMTNNKCP
+&gt;len12
+RDLAYTTCWVYL
+&gt;len13
+ACCVRLCQYVGQE</code></pre>
+</div>
+</div>
+<p>Another very R specific way to do this is with the <code>sapply()</code> function:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(sapply)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sapply</span>(<span class="dv">6</span><span class="sc">:</span><span class="dv">13</span>,generate_protein)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&gt;len6
+NLTLSL
+&gt;len7
+SSTPHTM
+&gt;len8
+MWLLPTGE
+&gt;len9
+LMLAALWVE
+&gt;len10
+SCWVDRPSSK
+&gt;len11
+PDGYIQWCHMS
+&gt;len12
+WIEARMYAFQFL
+&gt;len13
+DVYDIALVTMESS</code></pre>
+</div>
+</div>
+<blockquote class="blockquote">
+<p>Q. Are these sequences unique in Nature</p>
+</blockquote>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Length</th>
+<th>%Cov</th>
+<th>%Ide</th>
+<th>Unique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>6</td>
+<td>100</td>
+<td>100</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>100</td>
+<td>100</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>100</td>
+<td>100</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>100</td>
+<td>88.89</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>100</td>
+<td>81.82</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>11</td>
+<td>67</td>
+<td>100.00</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

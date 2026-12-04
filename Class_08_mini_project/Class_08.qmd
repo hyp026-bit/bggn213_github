@@ -1,0 +1,195 @@
+---
+title: "Class_08"
+format: pdf
+author: Hyun Seo Park
+
+---
+
+```{r}
+# Save your input data file into your Project directory
+fna.data <- "WisconsinCancer.csv"
+
+# Complete the following code to input the data and store as wisc.df
+wisc.df <- read.csv(fna.data, row.names=1)
+```
+
+```{r}
+head(wisc.df, 4)
+```
+
+```{r}
+# We can use -1 here to remove the first column
+wisc.data <- wisc.df[,-1]
+```
+
+#Setting up diagnosis 
+
+```{r}
+diagnosis <- wisc.df[,1]
+diagnosis
+```
+
+>Q1. How many observations are in this dataset?
+
+```{r}
+dim(wisc.data)
+```
+We have 569 observations
+
+
+>Q2. How many of the observations have a malignant diagnosis?
+
+212
+
+```{r}
+table(diagnosis)
+```
+or 
+```{r}
+sum(wisc.df$diagnosis == "M")
+```
+
+
+>Q3. How many variables/features in the data are suffixed with _mean?
+
+```{r}
+colnames(wisc.data)
+length(grep("_mean", colnames(wisc.data)))
+```
+
+## Principal Component Analysis (PCA)
+
+The main function fro PCA is base R is called 'promp()'
+
+We need to scale our data before PCA and we can do this by setting the `scale=TRUE` input argument:
+
+```{r}
+wisc.pr <- prcomp(wisc.data, scale=T)
+```
+
+```{r}
+summary(wisc.pr)
+```
+
+>Q4. From your results, what proportion of the original variance is captured by the first principal component (PC1)?
+
+ 0.4427 
+
+>Q5. How many principal components (PCs) are required to describe at least 70% of the original variance in the data?
+
+PC3
+
+>Q6. How many principal components (PCs) are required to describe at least 90% of the original variance in the data?
+
+PC7
+
+## Plotting PCA
+Q7
+```{r}
+biplot(wisc.pr)
+```
+
+##Using ggplot2 to plot the PCA
+Q8 - Ans
+```{r}
+library(ggplot2)
+
+ggplot(wisc.pr$x) +
+  aes(PC1, PC2, col=diagnosis) +
+  geom_point()
+```
+
+Q9.
+concave.points_mean =  -0.26085376 
+No, concave.points_mean has the biggest variance. 
+
+```{r}
+wisc.pr$rotation[,1]
+```
+
+
+##Clustering
+
+Regular Hierarchical CLustering on the original data is really not helpful...
+
+```{r}
+d <- dist(scale(wisc.data))
+wisc.hc <- hclust(d)
+plot(wisc.hc)
+```
+
+>Q10. Using the plot() and abline() functions, what is the height at which the clustering model has 4 clusters?
+
+```{r}
+plot(wisc.hc)
+abline(h = 18, col="red", lty=2)
+```
+
+Instead of the original 30 features
+
+Why might this help? PCA focuses on the directions of greatest variance-potentially giving the clustering algorithm a cleaner signal to work with 
+
+```{r}
+d <- dist(wisc.pr$x[,1:2])
+wisc.pr.hclust <- hclust(d, method="ward.D2")
+plot(wisc.pr.hclust, labels=F)
+```
+
+```{r}
+grps <- cutree(wisc.pr.hclust, k=2)
+
+grps2 <- cutree(wisc.hc, k=2)
+```
+
+How many do I have in each cluster? 
+
+```{r}
+table(grps, diagnosis)
+```
+
+We can get a "cross-table" by asking table to look at both vecrtors:
+
+Q.13
+```{r}
+table(grps, diagnosis)
+
+```
+
+
+TP: 177
+FP: 18
+TN: 339
+FN: 39
+
+
+Sensitivity vs Specificity is important. 
+Sensitivity refers to a test’s ability to correctly detect ill patients who do have the condition. In our example here the sensitivity is the total number of samples in the cluster identified as predominantly malignant (cancerous) divided by the total number of known malignant samples. In other words: TP/(TP+FN).
+
+Specificity relates to a test’s ability to correctly reject healthy patients without a condition. In our example specificity is the proportion of benign (not cancerous) samples in the cluster identified as predominantly benign that are known to be benign. In other words: TN/(TN+FP).
+
+Q14
+```{r}
+table(diagnosis, grps2)
+```
+
+The tree cut through PCA did a much better job in clustering the patients into M and B. 
+
+##Prediction 
+
+```{r}
+#url <- "new_samples.csv"
+url <- "https://tinyurl.com/new-samples-CSV"
+new <- read.csv(url)
+npc <- predict(wisc.pr, newdata=new)
+npc
+```
+
+```{r}
+plot(wisc.pr$x[,1:2], col=grps)
+points(npc[,1], npc[,2], col="blue", pch=16, cex=3)
+text(npc[,1], npc[,2], c(1,2), col="white")
+```
+
+Q16. Which of these new patients should we prioritize for follow up based on your results?
+The black dot patients in cluster 2 
+

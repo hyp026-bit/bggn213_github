@@ -1,0 +1,370 @@
+---
+title: "Class_10"
+author: "Hyun Seo Park"
+format: pdf
+---
+
+## Background
+
+Today is nearly halloween so lets do this little mini project
+
+## Data Import
+
+
+```{r}
+read.csv("candy-data.csv")
+
+candy_file <- "candy-data.csv"
+
+candy = read.csv(candy_file, row.names=1)
+head(candy)
+```
+
+
+
+## Exploratory Analysis
+
+## Correlation Analysis
+
+## Principal Component Analysis
+
+## Mystery Data Set Analysis
+
+
+>Q1. How many different candy types are in this dataset?
+
+```{r}
+nrow(candy)
+```
+85
+
+
+>Q2. How many fruity candy types are in the dataset?
+
+```{r}
+sum(candy$fruity)
+```
+
+
+What is your favourite candy?
+
+```{r}
+candy["Twix", ]$winpercent
+```
+```{r}
+library(dplyr)
+
+candy |> 
+  filter(row.names(candy)=="Twix") |> 
+  select(winpercent)
+```
+>Q3. What is your favorite candy (other than Twix) in the dataset and what is it’s winpercent value?
+
+```{r}
+candy["Nerds", ]$winpercent
+```
+
+
+>Q4. What is the winpercent value for “Kit Kat”?
+
+```{r}
+candy["Kit Kat", ]$winpercent
+```
+
+>Q5. What is the winpercent value for “Tootsie Roll Snack Bars”?
+
+```{r}
+candy["Tootsie Roll Snack Bar", ]$winpercent
+```
+
+```{r}
+dim(candy)
+```
+
+# Side-note: the skimr::skim() function
+
+```{r}
+skimr::skim(candy)
+```
+
+>Q6. Is there any variable/column that looks to be on a different scale to the majority of the other columns in the dataset?
+
+winpercent 
+
+>Q7. What do you think a zero and one represent for the candy$chocolate column?
+
+If they have choloclate or not in the candy
+
+```{r}
+library(ggplot2)
+
+```
+
+
+>Q8. Plot a histogram of winpercent values using both base R and ggplot2.
+
+```{r}
+hist(candy$winpercent)
+```
+
+```{r}
+ggplot(candy,aes(winpercent))+geom_histogram(binwidth = 10, fill="steelblue")
+```
+
+>Q9. Is the distribution of winpercent values symmetrical?
+
+No
+>Q10. Is the center of the distribution above or below 50%?
+
+Below 
+```{r}
+mean(candy$winpercent)
+```
+
+```{r}
+summary(candy$winpercent)
+```
+
+>Q11. On average is chocolate candy higher or lower ranked than fruit candy?
+
+```{r}
+median(candy$winpercent[as.logical(candy$chocolate)])
+median(candy$winpercent[as.logical(candy$fruity)])
+
+```
+
+>Q12. Is this difference statistically significant?
+
+Yes it is statistically significnat 
+
+```{r}
+
+x <- candy$winpercent[as.logical(candy$chocolate)]
+y <- candy$winpercent[as.logical(candy$fruity)]
+
+t.test(x, y)
+```
+
+>Q13. What are the five least liked candy types in this set?
+
+```{r}
+head(candy[order(candy$winpercent),], n=5)
+```
+
+
+>Q14. What are the top 5 all time favorite candy types out of this set?
+
+```{r}
+head(candy[order(candy$winpercent, decreasing=T),], n=5)
+```
+
+
+
+>Q15. Make a first barplot of candy ranking based on winpercent values.
+
+```{r}
+ggplot(candy) + 
+  aes(winpercent, 
+      reorder(row.names(candy),winpercent))  + geom_col()
+```
+
+
+```{r}
+my_cols <- rep("black", nrow(candy))
+my_cols[ as.logical(candy$chocolate)] <- "chocolate"
+my_cols[ as.logical(candy$fruity)] <- "yellow"
+my_cols
+```
+
+```{r}
+ggplot(candy) + 
+  aes(winpercent, 
+      reorder(row.names(candy),winpercent)) +
+  geom_col(fill=my_cols)
+  ylab("")
+```
+
+```{r}
+ggsave(filename = "barplot.png", 
+       height = 30, width = 25, units = "cm")
+```
+
+![](barplot.png)
+
+>Q17. What is the worst ranked chocolate candy?
+
+Sixlets
+
+>Q18. What is the best ranked fruity candy?
+
+Startburst 
+
+>Q19. Which candy type is the highest ranked in terms of winpercent for the least money - i.e. offers the most bang for your buck?
+
+
+```{r}
+ggplot(candy) +
+  aes(winpercent, pricepercent,
+      labels=row.names(candy)) +
+  geom_point(col=my_cols) +
+  geom_text()
+```
+
+
+```{r}
+library(ggrepel)
+
+ggplot(candy) +
+  aes(winpercent, pricepercent,
+      labels=row.names(candy)) +
+  geom_point(col=my_cols) +
+  geom_text_repel(col=my_cols, max.overlaps = 70)
+```
+
+
+reeses mini 
+
+>Q20. What are the top 5 most expensive candy types in the dataset and of these which is the least popular?
+
+Nik L Nip, Nestle smarties, ring pop, Mr. Good bar, Hershey's Krackle. 
+
+>Q22. Examining this plot what two variables are anti-correlated (i.e. have minus values)?
+
+fruty and chocolate 
+
+```{r}
+library(corrplot)
+cij <- cor(candy)
+cij
+corrplot(cij)
+```
+
+
+>Q23. Use your corrplot result to make a prediction: which variables do you expect will have the largest contributions (i.e. loadings) to PC1 (i.e., drive the most separation between candies along the first principal component)?
+
+```{r}
+pca <- prcomp(candy, scale = TRUE)
+summary(pca)
+
+```
+
+```{r}
+ggplot(pca$x) + 
+  aes(PC1, PC2, labels=row.names(pca$x)) +
+  geom_point(col=my_cols) +
+  geom_text_repel(col=my_cols)
+```
+
+
+```{r}
+library(plotly)
+#ggplotly(p)
+```
+
+
+Q24. Complete the code to generate the “Halloween Candy PCA Space Map” above. Be sure to have legable labels along with a plot title and subtitle:
+
+```{r}
+library(ggplot2)
+library(ggrepel)
+
+my_data <- cbind(candy, pca$x)
+
+p <- ggplot(pca$x) +
+  aes(PC1, PC2, labels=row.names(pca$x),
+            size=candy$winpercent/100,  
+            text=rownames(my_data),
+            label=rownames(my_data)) +
+  geom_point(col=my_cols)
+
+  
+p + geom_text_repel(size=3.3, col=my_cols, max.overlaps = 7)  + 
+  theme(legend.position = "none") +
+  labs(caption ="Data from 538",
+       title="Halloween Candy PCA Space",
+       subtitle="Colored by type: chocolate bar (dark brown), chocolate other (light brown), fruity (red), other (black)")
+ 
+```
+
+
+
+```{r}
+ggplot(pca$rotation) +
+  aes(PC1, 
+      reorder(row.names(pca$rotation), PC1),
+      fill=PC1) +
+  geom_col()
+```
+
+>Q25. Complete the code to generate the loadings plot above. What original variables are picked up strongly by PC1 in the positive direction? Do these make sense to you? Where did you see this relationship highlighted previously?
+
+Fruity. Yes they do make sense.
+
+>Q26. Based on your exploratory analysis, correlation findings, and PCA results, what combination of characteristics appears to make a “winning” candy? How do these different analyses (visualization, correlation, PCA) support or complement each other in reaching this conclusion?
+
+Chocolate base. The statistical analysis allows us to have a good visual support system for the numbers. 
+
+Mystery CSV
+
+```{r}
+# Read a mystery 3D dataset - what could it be?
+m <- read.csv("mystery.csv")
+head(m)
+```
+
+
+```{r}
+library(scatterplot3d)
+scatterplot3d(m)
+```
+Q27. Hmm… can you tell what the mystery dataset represents from this 3D plot? Hint: It is something that goes well with chocolate in Barry’s opnion.
+
+no. not yet 
+
+```{r}
+# Step 1: Compute the covariance matrix
+cij <- cov(m)
+cij
+
+# Step 2: Eigen decomposition of the covariance matrix
+ans <- eigen(cij)
+
+eigenval <- ans$values   # variance captured by each PC
+eigenvec <- ans$vectors  # the new axes (principal components)
+
+# How much variance does each PC capture?
+round(cumsum(eigenval) / sum(eigenval) * 100, 2)
+```
+
+>Q28. What percentage of the total variance is captured by the first two principal components together? Does this seem like enough to get a meaningful 2D representation of a 3D object?
+
+83.49
+
+```{r}
+m <- read.csv("mystery.csv")
+head(m)
+p <- prcomp(m)
+
+ggplot(p$x) +
+  aes(PC1, PC2) +
+  geom_point()
+```
+
+>Q29. What is the mystery dataset? Does it make sense that PCA was able to recover a recognizable 2D view from 3D data? What has been “lost” in the reduction from 3D to 2D?
+
+The mystery data set is a Tea Pot. The depth of the data. Other PCs were not plotted as well. 
+
+>Q30. Do the results from prcomp() match your manual eigen decomposition? The scores may differ in sign (direction) — this is normal and does not affect interpretation. Why do you think this is?
+
+Yes because its the same. 
+No because it is just showing relative variance so the sign does not matter. 
+
+```{r}
+ggplot(p$x) +
+  aes(PC1, PC2) +
+  geom_point(size=2, col="steelblue", alpha=0.5) +
+  labs(title="Mystery dataset: PCA projection",
+       subtitle="3D structure recovered in 2D") +
+  theme_bw()
+```
+
