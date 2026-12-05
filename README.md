@@ -6,7 +6,7 @@ My class work from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San D
 
 - Class 6: [R fucntions, CRAN and Bioconductor](class06/Class-06.pdf)
 
-- Class 7: [Machine Learning pt.1](Class_7/Class_07.pdf)
+- Class 7: [Machine Learning pt.1](Class_07/Class_07.md)
 
 - Class 8: [Unsupervised Learning Mini-Project](Class_8/Class_08.pdf)
 
