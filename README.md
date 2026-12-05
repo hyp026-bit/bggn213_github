@@ -8,7 +8,7 @@ My class work from [BGGN213](https://bioboot.github.io/bggn213_F26/) at UC San D
 
 - Class 7: [Machine Learning pt.1](Class_07/Class_07.md)
 
-- Class 8: [Unsupervised Learning Mini-Project](Class_8/Class_08.pdf)
+- Class 8: [Unsupervised Learning Mini-Project](Class_8/Class_08.md)
 
 - Class 9: [Structural Bioinformatics pt1](Class_09/Class_09.md)
 
